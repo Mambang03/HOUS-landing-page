@@ -878,3 +878,22 @@ footer .foot-bottom a:hover{border-bottom-color:var(--accent)}
  .coverage-map-center-label{left:51%;top:57%;transform:translate(-2%,-50%) scale(.72)}
  .coverage-radius-title{font-size:.56rem}
 }
+
+
+/* ===== COVERAGE LEFT PANEL: FIRST OUTLET + LINKED STUDIO ===== */
+.coverage-studio-link{display:flex;flex-direction:column;gap:5px;margin-top:17px;padding:9px 0 9px 23px;border-left:1px solid #f59a00;color:inherit;text-decoration:none;text-shadow:0 2px 12px #000;transition:opacity .2s}
+.coverage-studio-link:hover{opacity:.78}
+.coverage-studio-link strong{max-width:300px;color:#fff;font-size:.91rem;line-height:1.25;letter-spacing:-.02em}
+.coverage-studio-link>span:last-child{margin-top:3px;color:#f6a21a;font-size:.58rem;font-weight:700;letter-spacing:.13em}
+.coverage-studio-link>span:last-child b{font-size:.85rem}
+.hous-map-marker{width:auto;height:auto;display:grid;grid-template-columns:24px auto;grid-template-rows:auto auto;align-items:center;gap:3px 10px;background:transparent;border:0;border-radius:0;box-shadow:none;cursor:pointer;filter:drop-shadow(0 3px 12px #000)}
+.hous-map-marker-dot{grid-row:1 / span 2;width:22px;height:22px;border:2px solid #ffd08a;border-radius:50%;background:#ff9700;box-shadow:0 0 0 8px rgba(255,151,0,.14),0 0 24px rgba(255,151,0,.7)}
+.hous-map-marker-label{padding:10px 16px;border-radius:30px;background:rgba(0,0,0,.9);color:#fff;font:700 14px/1.1 'Poppins',sans-serif;white-space:nowrap}
+.hous-map-marker-area{justify-self:start;margin-left:15px;padding:7px 20px;border-radius:30px;background:#ff9b00;color:#111;font:700 11px/1.2 'Poppins',sans-serif;letter-spacing:.04em;white-space:nowrap}
+@media(max-width:760px){
+ .coverage-studio-link{margin-top:13px;padding-left:17px}
+ .coverage-studio-link strong{font-size:.76rem}
+ .hous-map-marker{transform:scale(.82);transform-origin:left center}
+ .hous-map-marker-label{font-size:11px;padding:8px 12px}
+ .hous-map-marker-area{font-size:9px;padding:6px 14px}
+}
