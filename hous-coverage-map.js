@@ -18,6 +18,7 @@
   var studioMapsUrl='https://share.google/tSk6KpbnuQkMPN8D4';
   var lamanMapsUrl='https://maps.app.goo.gl/K1LD8sZrNGpvE5Pa9';
   var outletMarker=null;
+  var areaMarkers=[];
   var mapStarted=false;
   var map=null;
   var selectedRadius=5;
@@ -37,6 +38,20 @@
   function setLocation(key){
     if(!locations[key]||!map)return;
     activeLocation=key;
+    areaMarkers.forEach(function(marker){marker.remove();});
+    areaMarkers=[];
+    if(key==='studio'){
+      addAreaLabel('KUANG',[101.553,3.264]);
+      addAreaLabel('KUNDANG',[101.530,3.273]);
+      addAreaLabel('SUNGAI BULOH',[101.565,3.210]);
+      addAreaLabel('RAWANG',[101.578,3.323]);
+    }else{
+      addAreaLabel('MONT KIARA',[101.650,3.170]);
+      addAreaLabel('KOTA DAMANSARA',[101.592,3.155]);
+      addAreaLabel('TTDI',[101.630,3.142]);
+      addAreaLabel('KLCC',[101.711,3.157]);
+      addAreaLabel('BANGSAR',[101.668,3.128]);
+    }
     housLocation=locations[key].center;
     document.querySelectorAll('.coverage-location-choice').forEach(function(card){
       var active=card.getAttribute('data-location-choice')===key;
@@ -86,7 +101,8 @@
     var el=document.createElement('div');
     el.className='coverage-map-pin-label';
     el.innerHTML='<span>'+(sub?'<span class="coverage-map-pin-sub">'+name+'</span><br>'+sub:name)+'</span>';
-    new maplibregl.Marker({element:el,anchor:'left'}).setLngLat(coordinates).addTo(map);
+    var marker=new maplibregl.Marker({element:el,anchor:'left'}).setLngLat(coordinates).addTo(map);
+    areaMarkers.push(marker);
   }
 
   function initialise(){
