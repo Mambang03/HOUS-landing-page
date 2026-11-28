@@ -897,3 +897,12 @@ footer .foot-bottom a:hover{border-bottom-color:var(--accent)}
  .hous-map-marker-label{font-size:11px;padding:8px 12px}
  .hous-map-marker-area{font-size:9px;padding:6px 14px}
 }
+
+/* ===== KUANG BASE STUDIO — CLEARLY DISTINGUISH UPCOMING OUTLET ===== */
+.coverage-studio-primary{margin-top:30px;padding-top:8px;padding-bottom:10px}
+.coverage-studio-primary .coverage-studio-address{color:#fff;font-size:.83rem;font-weight:600;letter-spacing:.04em}
+.coverage-upcoming-outlet{margin-top:20px;border-left-color:#777;opacity:.82}
+.coverage-upcoming-outlet .coverage-outlet-eyebrow{color:#f1a52b;font-size:.62rem;letter-spacing:.09em}
+.coverage-upcoming-outlet strong{font-size:.82rem;line-height:1.4}
+.hous-map-popup a{display:inline-block;margin-top:10px;color:#ff9b00;font-size:11px;font-weight:700;text-decoration:none}
+.hous-map-popup a:hover{text-decoration:underline}
