@@ -6,8 +6,10 @@
   var loading=document.getElementById('housCoverageMapLoading');
   if(!section||!mapElement)return;
 
-  // Approximate Mont Kiara centre pending verification of the exact Google Maps pin.
-  var housLocation=[101.6500,3.1700];
+  // Approximate Kuang town centre only. Exact HOUS studio coordinates have NOT been verified.
+// Replace with the precise studio pin before treating this coverage radius as accurate.
+  var housLocation=[101.5500,3.2600];
+  var studioMapsUrl='https://share.google/tSk6KpbnuQkMPN8D4';
   var mapStarted=false;
   var map=null;
   var selectedRadius=5;
@@ -76,16 +78,14 @@
       var marker=document.createElement('div');
       marker.className='hous-map-marker';
       marker.setAttribute('role','button');
-      marker.setAttribute('aria-label','HOUS first outlet — Coming soon, Mont Kiara');
-      marker.innerHTML='<span class="hous-map-marker-dot"></span><span class="hous-map-marker-label">COMING SOON</span><span class="hous-map-marker-area">MONT KIARA</span>';
-      var popup=new maplibregl.Popup({offset:24,className:'hous-map-popup'}).setHTML('<strong>COMING SOON</strong><span>HOUS FIRST OUTLET · MONT KIARA</span>');
+      marker.setAttribute('aria-label','HOUS studio — Kuang, Selangor; open map location');
+      marker.innerHTML='<span class="hous-map-marker-dot"></span><span class="hous-map-marker-label">HOUS STUDIO</span><span class="hous-map-marker-area">KUANG, SELANGOR</span>';
+      var popup=new maplibregl.Popup({offset:24,className:'hous-map-popup'}).setHTML('<strong>HOUS STUDIO</strong><span>KUANG, SELANGOR</span><a href="'+studioMapsUrl+'" target="_blank" rel="noopener noreferrer">OPEN GOOGLE MAPS ↗</a>');
       new maplibregl.Marker({element:marker,anchor:'center'}).setLngLat(housLocation).setPopup(popup).addTo(map);
-      addAreaLabel('KOTA DAMANSARA',[101.592,3.155]);
-      addAreaLabel('DAMANSARA',[101.625,3.135]);
-      addAreaLabel('TTDI',[101.630,3.142]);
-      addAreaLabel('BANGSAR',[101.668,3.128]);
-      addAreaLabel('KLCC',[101.711,3.157]);
-      addAreaLabel('TRX',[101.718,3.145]);
+      addAreaLabel('KUANG',[101.553,3.264]);
+      addAreaLabel('KUNDANG',[101.530,3.273]);
+      addAreaLabel('SUNGAI BULOH',[101.565,3.210]);
+      addAreaLabel('RAWANG',[101.578,3.323]);
       document.querySelectorAll('.coverage-radius-option').forEach(function(button){
         button.addEventListener('click',function(){setRadius(Number(button.getAttribute('data-radius')));});
       });
