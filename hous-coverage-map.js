@@ -8,8 +8,16 @@
 
   // Approximate Kuang town centre only. Exact HOUS studio coordinates have NOT been verified.
 // Replace with the precise studio pin before treating this coverage radius as accurate.
-  var housLocation=[101.5500,3.2600];
+  // Approximate map centres pending exact coordinates from the shared Google Maps pins.
+  var locations={
+    studio:{center:[101.5500,3.2600],zoom:12.2,label:'HOUS STUDIO',area:'KUANG, SELANGOR'},
+    laman:{center:[101.6500,3.1700],zoom:12.2,label:'LAMAN PAK MIDON',area:'MONT KIARA · COMING SOON'}
+  };
+  var activeLocation='studio';
+  var housLocation=locations.studio.center;
   var studioMapsUrl='https://share.google/tSk6KpbnuQkMPN8D4';
+  var lamanMapsUrl='https://maps.app.goo.gl/K1LD8sZrNGpvE5Pa9';
+  var outletMarker=null;
   var mapStarted=false;
   var map=null;
   var selectedRadius=5;
@@ -24,6 +32,36 @@
       coords.push([lon2*180/Math.PI,lat2*180/Math.PI]);
     }
     return {type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[coords]}};
+  }
+
+  function setLocation(key){
+    if(!locations[key]||!map)return;
+    activeLocation=key;
+    housLocation=locations[key].center;
+    document.querySelectorAll('.coverage-location-choice').forEach(function(card){
+      var active=card.getAttribute('data-location-choice')===key;
+      card.classList.toggle('is-selected',active);
+    });
+    document.querySelectorAll('.coverage-location-view').forEach(function(button){
+      var active=button.getAttribute('data-location')===key;
+      button.setAttribute('aria-pressed',active?'true':'false');
+      button.textContent=active?'SHOWING ON RADAR':'VIEW ON RADAR';
+    });
+    map.getSource(radiusSourceId).setData(makeCircle(housLocation,selectedRadius,128));
+    var innerOne=selectedRadius*.36,innerTwo=selectedRadius*.68;
+    map.getSource('hous-inner-ring-one').setData(makeCircle(housLocation,innerOne,128));
+    map.getSource('hous-inner-ring-two').setData(makeCircle(housLocation,innerTwo,128));
+    map.getSource('hous-inner-ring-one-fill').setData(makeCircle(housLocation,innerOne,128));
+    if(outletMarker){
+      outletMarker.setLngLat(housLocation);
+      var el=outletMarker.getElement();
+      el.querySelector('.hous-map-marker-label').textContent=locations[key].label;
+      el.querySelector('.hous-map-marker-area').textContent=locations[key].area;
+      outletMarker.setPopup(new maplibregl.Popup({offset:24,className:'hous-map-popup'}).setHTML(
+        '<strong>'+locations[key].label+'</strong><span>'+locations[key].area+'</span><a href="'+(key==='studio'?studioMapsUrl:lamanMapsUrl)+'" target="_blank" rel="noopener noreferrer">OPEN GOOGLE MAPS ↗</a>'
+      ));
+    }
+    map.flyTo({center:housLocation,zoom:locations[key].zoom,duration:1000,essential:true});
   }
 
   function setRadius(km){
@@ -78,14 +116,17 @@
       var marker=document.createElement('div');
       marker.className='hous-map-marker';
       marker.setAttribute('role','button');
-      marker.setAttribute('aria-label','HOUS studio — Kuang, Selangor; open map location');
+      marker.setAttribute('aria-label','Selected HOUS location');
       marker.innerHTML='<span class="hous-map-marker-dot"></span><span class="hous-map-marker-label">HOUS STUDIO</span><span class="hous-map-marker-area">KUANG, SELANGOR</span>';
       var popup=new maplibregl.Popup({offset:24,className:'hous-map-popup'}).setHTML('<strong>HOUS STUDIO</strong><span>KUANG, SELANGOR</span><a href="'+studioMapsUrl+'" target="_blank" rel="noopener noreferrer">OPEN GOOGLE MAPS ↗</a>');
-      new maplibregl.Marker({element:marker,anchor:'center'}).setLngLat(housLocation).setPopup(popup).addTo(map);
+      outletMarker=new maplibregl.Marker({element:marker,anchor:'center'}).setLngLat(housLocation).setPopup(popup).addTo(map);
       addAreaLabel('KUANG',[101.553,3.264]);
       addAreaLabel('KUNDANG',[101.530,3.273]);
       addAreaLabel('SUNGAI BULOH',[101.565,3.210]);
       addAreaLabel('RAWANG',[101.578,3.323]);
+      document.querySelectorAll('.coverage-location-view').forEach(function(button){
+        button.addEventListener('click',function(){setLocation(button.getAttribute('data-location'));});
+      });
       document.querySelectorAll('.coverage-radius-option').forEach(function(button){
         button.addEventListener('click',function(){setRadius(Number(button.getAttribute('data-radius')));});
       });
