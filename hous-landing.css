@@ -925,3 +925,22 @@ footer .foot-bottom a:hover{border-bottom-color:var(--accent)}
  .coverage-location-choice strong{font-size:.76rem}
  .coverage-location-actions{gap:8px 10px}
 }
+
+
+/* FIX: make the left-side radar location choices clickable.
+   The editorial heading remains transparent to map gestures except its controls. */
+.coverage-editorial-heading .coverage-location-choice,
+.coverage-editorial-heading .coverage-location-actions,
+.coverage-editorial-heading .coverage-location-actions button,
+.coverage-editorial-heading .coverage-location-actions a{
+  pointer-events:auto;
+  position:relative;
+  z-index:8;
+}
+.coverage-editorial-heading .coverage-location-choice{
+  cursor:default;
+}
+.coverage-editorial-heading .coverage-location-actions button,
+.coverage-editorial-heading .coverage-location-actions a{
+  cursor:pointer;
+}
