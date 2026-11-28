@@ -37,6 +37,7 @@
     var innerOne=km*.36,innerTwo=km*.68;
     map.getSource('hous-inner-ring-one').setData(makeCircle(housLocation,innerOne,128));
     map.getSource('hous-inner-ring-two').setData(makeCircle(housLocation,innerTwo,128));
+    map.getSource('hous-inner-ring-one-fill').setData(makeCircle(housLocation,innerOne,128));
     var zoom=km===3?12.6:(km===5?12.05:11.25);
     map.flyTo({center:housLocation,zoom:zoom,duration:650,essential:true});
   }
