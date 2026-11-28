@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hous-landing.css">
+<link href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet">
+<script defer src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
 
 <!-- Meta Pixel Code -->
 <script>
@@ -103,37 +105,33 @@ fbq('track', 'PageView');
       <p>Private grooming, delivered across Kuala Lumpur and selected areas of Selangor.</p>
     </div>
 
-    <div class="coverage-stage" id="housCoverageStage" role="group" aria-label="Interactive 3D map of HOUS service coverage">
-      <img class="coverage-terrain" src="asset/Isometric%20Kuala%20Lumpur%20Terrain%20Map.png" alt="3D isometric map showing HOUS coverage across Kuala Lumpur and selected areas of Selangor" loading="lazy" decoding="async">
-      <svg class="coverage-leaders" viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true">
-        <path class="coverage-leader-line" d="M230 235 L145 145 L62 145"/>
-        <path class="coverage-leader-line" d="M350 300 L245 410 L105 410"/>
-        <path class="coverage-leader-line" d="M510 340 L510 455 L430 455"/>
-        <path class="coverage-leader-line" d="M650 280 L735 175 L815 175"/>
-        <path class="coverage-leader-line" d="M760 390 L850 485 L925 485"/>
-        <circle class="coverage-pin-halo" cx="230" cy="235" r="13"/><circle class="coverage-pin-dot" cx="230" cy="235" r="5"/>
-        <circle class="coverage-pin-halo" cx="350" cy="300" r="13"/><circle class="coverage-pin-dot" cx="350" cy="300" r="5"/>
-        <circle class="coverage-pin-halo" cx="510" cy="340" r="13"/><circle class="coverage-pin-dot" cx="510" cy="340" r="5"/>
-        <circle class="coverage-pin-halo" cx="650" cy="280" r="13"/><circle class="coverage-pin-dot" cx="650" cy="280" r="5"/>
-        <circle class="coverage-pin-halo" cx="760" cy="390" r="13"/><circle class="coverage-pin-dot" cx="760" cy="390" r="5"/>
-      </svg>
-      <a class="coverage-pin-label pin-puncak" href="https://www.google.com/maps/search/?api=1&query=Puncak+Alam%2C+Selangor%2C+Malaysia" target="_blank" rel="noopener noreferrer">PUNCAK ALAM <span>↗</span></a>
-      <a class="coverage-pin-label pin-sungai" href="https://www.google.com/maps/search/?api=1&query=Sungai+Buloh%2C+Selangor%2C+Malaysia" target="_blank" rel="noopener noreferrer">SUNGAI BULOH <span>↗</span></a>
-      <a class="coverage-pin-label pin-damansara" href="https://www.google.com/maps/search/?api=1&query=Damansara%2C+Selangor%2C+Malaysia" target="_blank" rel="noopener noreferrer">DAMANSARA <span>↗</span></a>
-      <a class="coverage-pin-label pin-mount" href="https://www.google.com/maps/search/?api=1&query=Mount+Kiara%2C+Kuala+Lumpur%2C+Malaysia" target="_blank" rel="noopener noreferrer">MOUNT KIARA <span>↗</span></a>
-      <a class="coverage-pin-label pin-kl" href="https://www.google.com/maps/search/?api=1&query=Kuala+Lumpur%2C+Malaysia" target="_blank" rel="noopener noreferrer">KUALA LUMPUR <span>↗</span></a>
+    <div class="coverage-map-shell">
+      <div class="coverage-map-topline">
+        <span><i class="coverage-live-dot" aria-hidden="true"></i> HOUS SERVICE LOCATION</span>
+        <span>5 KM RADIAL COVERAGE</span>
+      </div>
+      <div class="coverage-map-stage" id="housCoverageStage">
+        <div id="housCoverageMap" role="region" aria-label="Interactive dark map showing HOUS location and five kilometre coverage radius"></div>
+        <div class="coverage-map-loading" id="housCoverageMapLoading">Loading HOUS map…</div>
+      </div>
+      <div class="coverage-map-caption">
+        <div>
+          <strong>HOUS — LAMAN PAK MIDON</strong>
+          <span>Mont Kiara, Kuala Lumpur · COMING SOON</span>
+        </div>
+        <a class="coverage-directions-link" href="https://maps.app.goo.gl/K1LD8sZrNGpvE5Pa9" target="_blank" rel="noopener noreferrer">OPEN IN GOOGLE MAPS <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
 
     <div class="coverage-bottom">
       <div class="coverage-areas">
-        <span class="coverage-areas-label">CURRENT SERVICE AREAS · SELECT TO OPEN GOOGLE MAPS</span>
-        <a href="https://www.google.com/maps/search/?api=1&query=Kuala+Lumpur%2C+Malaysia" target="_blank" rel="noopener noreferrer">Kuala Lumpur ↗</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Mount+Kiara%2C+Kuala+Lumpur%2C+Malaysia" target="_blank" rel="noopener noreferrer">Mount Kiara ↗</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Damansara%2C+Selangor%2C+Malaysia" target="_blank" rel="noopener noreferrer">Damansara ↗</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Sungai+Buloh%2C+Selangor%2C+Malaysia" target="_blank" rel="noopener noreferrer">Sungai Buloh ↗</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Puncak+Alam%2C+Selangor%2C+Malaysia" target="_blank" rel="noopener noreferrer">Puncak Alam ↗</a>
+        <span class="coverage-areas-label">SERVICE AREAS</span>
+        <span>Kuala Lumpur</span>
+        <span>Mont Kiara</span>
+        <span>Damansara</span>
+        <span>Sungai Buloh</span>
+        <span>Puncak Alam</span>
       </div>
-      <a class="btn coverage-map-link" href="https://share.google/Q9OGXOvAXogrFKa2s" target="_blank" rel="noopener noreferrer">CHECK OUT OUR STUDIO <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
@@ -1318,5 +1316,6 @@ fbq('track', 'PageView');
   });
 })();
 </script>
+  <script src="hous-coverage-map.js" defer></script>
 </body>
 </html>
