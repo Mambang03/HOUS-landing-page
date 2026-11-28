@@ -1336,3 +1336,29 @@ footer .foot-bottom a:hover{border-bottom-color:var(--accent)}
 @media (prefers-reduced-motion: reduce) {
   #servis .svc-card { transition: none; }
 }
+
+
+/* ===== SERVICES — RESTORE PREVIOUS HEADING FONT + STRONGER CARD TONE ===== */
+#servis .section-head h2 {
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -.055em;
+}
+
+#servis .svc-cat {
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 400;
+}
+
+#servis .svc-card {
+  background: #deddd8;
+}
+
+#servis .svc-card:hover,
+#servis .svc-card:focus-visible {
+  background: #d5d4ce;
+}
+
+#servis .svc-card.selected {
+  background: #d0cec7;
+}
