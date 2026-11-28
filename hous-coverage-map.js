@@ -73,8 +73,12 @@
       map.addLayer({id:'hous-inner-ring-two-line',type:'line',source:'hous-inner-ring-two',paint:{'line-color':'#ff9900','line-width':1.4,'line-opacity':.45}});
       map.addSource('hous-inner-ring-one-fill',{type:'geojson',data:makeCircle(housLocation,1.8,128)});
       map.addLayer({id:'hous-inner-ring-one-fill-layer',type:'fill',source:'hous-inner-ring-one-fill',paint:{'fill-color':'#ff9200','fill-opacity':.08}});
-      var marker=document.createElement('div');marker.className='hous-map-marker';marker.setAttribute('aria-label','HOUS — Laman Pak Midon');
-      var popup=new maplibregl.Popup({offset:20,className:'hous-map-popup'}).setHTML('<strong>LAMAN PAK MIDON</strong><span>MONT KIARA · COMING SOON</span>');
+      var marker=document.createElement('div');
+      marker.className='hous-map-marker';
+      marker.setAttribute('role','button');
+      marker.setAttribute('aria-label','HOUS first outlet — Coming soon, Mont Kiara');
+      marker.innerHTML='<span class="hous-map-marker-dot"></span><span class="hous-map-marker-label">COMING SOON</span><span class="hous-map-marker-area">MONT KIARA</span>';
+      var popup=new maplibregl.Popup({offset:24,className:'hous-map-popup'}).setHTML('<strong>COMING SOON</strong><span>HOUS FIRST OUTLET · MONT KIARA</span>');
       new maplibregl.Marker({element:marker,anchor:'center'}).setLngLat(housLocation).setPopup(popup).addTo(map);
       addAreaLabel('KOTA DAMANSARA',[101.592,3.155]);
       addAreaLabel('DAMANSARA',[101.625,3.135]);
