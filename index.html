@@ -97,40 +97,34 @@ fbq('track', 'PageView');
     </div>
   </section>
 
-<section class="hous-coverage hous-coverage-3d" id="coverage" aria-labelledby="coverage-title">
-  <div class="container coverage-3d-container">
-    <div class="coverage-heading">
-      <p class="kicker">HOUS COVERAGE / KUALA LUMPUR & SELANGOR</p>
-      <h2 id="coverage-title">CLOSER TO<br>YOU EVERYDAY.</h2>
-      <p>Private grooming, delivered across Kuala Lumpur and selected areas of Selangor.</p>
-    </div>
+<section class="hous-coverage hous-coverage-3d hous-coverage-editorial" id="coverage" aria-labelledby="coverage-title">
+  <div class="coverage-editorial-map">
+    <div class="coverage-map-stage" id="housCoverageStage">
+      <div id="housCoverageMap" role="region" aria-label="Interactive HOUS coverage map around Mont Kiara"></div>
+      <div class="coverage-map-loading" id="housCoverageMapLoading">LOADING COVERAGE MAP…</div>
 
-    <div class="coverage-map-shell">
-      <div class="coverage-map-topline">
-        <span><i class="coverage-live-dot" aria-hidden="true"></i> HOUS SERVICE LOCATION</span>
-        <span>5 KM RADIAL COVERAGE</span>
-      </div>
-      <div class="coverage-map-stage" id="housCoverageStage">
-        <div id="housCoverageMap" role="region" aria-label="Interactive dark map showing HOUS location and five kilometre coverage radius"></div>
-        <div class="coverage-map-loading" id="housCoverageMapLoading">Loading HOUS map…</div>
-      </div>
-      <div class="coverage-map-caption">
-        <div>
-          <strong>HOUS — LAMAN PAK MIDON</strong>
-          <span>Mont Kiara, Kuala Lumpur · COMING SOON</span>
+      <div class="coverage-editorial-heading">
+        <p class="coverage-editorial-kicker">OUR SERVICE AREA</p>
+        <h2 id="coverage-title">COVERAGE MAP</h2>
+        <p>Our current service coverage from<br>our first outlet in Mont Kiara.</p>
+        <div class="coverage-first-outlet">
+          <span class="coverage-outlet-eyebrow"><i></i> FIRST OUTLET</span>
+          <strong>LAMAN PAK MIDON</strong>
+          <span>Mont Kiara, Kuala Lumpur</span>
         </div>
-        <a class="coverage-directions-link" href="https://maps.app.goo.gl/K1LD8sZrNGpvE5Pa9" target="_blank" rel="noopener noreferrer">OPEN IN GOOGLE MAPS <span aria-hidden="true">↗</span></a>
       </div>
-    </div>
 
-    <div class="coverage-bottom">
-      <div class="coverage-areas">
-        <span class="coverage-areas-label">SERVICE AREAS</span>
-        <span>Kuala Lumpur</span>
-        <span>Mont Kiara</span>
-        <span>Damansara</span>
-        <span>Sungai Buloh</span>
-        <span>Puncak Alam</span>
+      <div class="coverage-map-center-label" aria-hidden="true">
+        <span class="coverage-map-center-dot"></span>
+        <span class="coverage-map-center-name">LAMAN PAK MIDON</span>
+        <span class="coverage-map-center-area">MONT KIARA</span>
+      </div>
+
+      <div class="coverage-radius-control" role="group" aria-label="Choose coverage radius">
+        <span class="coverage-radius-title">Coverage Radius</span>
+        <button type="button" class="coverage-radius-option" data-radius="3" aria-pressed="false">3 km</button>
+        <button type="button" class="coverage-radius-option is-active" data-radius="5" aria-pressed="true">5 km</button>
+        <button type="button" class="coverage-radius-option" data-radius="10" aria-pressed="false">10 km</button>
       </div>
     </div>
   </div>
