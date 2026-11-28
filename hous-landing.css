@@ -847,7 +847,7 @@ footer .foot-bottom a:hover{border-bottom-color:var(--accent)}
 .coverage-map-center-area{justify-self:start;margin:3px 0 0 16px;padding:7px 20px;border-radius:30px;background:#ff9b00;color:#111;font-size:.72rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 .coverage-radius-control{position:absolute;z-index:6;left:clamp(25px,3vw,52px);bottom:clamp(25px,3vw,48px);display:flex;align-items:center;gap:7px;padding:10px 12px 10px 19px;border:1px solid rgba(255,153,0,.72);border-radius:40px;background:rgba(0,0,0,.9);box-shadow:0 8px 32px rgba(0,0,0,.4)}
 .coverage-radius-title{margin-right:13px;color:#fff;font-size:.75rem;white-space:nowrap}
-.coverage-radius-option{min-width:92px;padding:10px 17px;border:1px solid #494949;border-radius:30px;background:transparent;color:#fff;font:600 .75rem inherit;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.coverage-radius-option{min-width:92px;padding:10px 17px;border:1px solid #494949;border-radius:30px;background:transparent;color:#fff;font:600 .75rem 'Poppins',sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .coverage-radius-option:hover{border-color:#ff9900}
 .coverage-radius-option.is-active{border-color:#ff9900;background:#ff9900;color:#111}
 .coverage-map-pin-label{display:flex;align-items:center;gap:10px;color:#fff;font:600 12px/1.25 Arial,sans-serif;text-shadow:0 2px 7px #000;white-space:nowrap;pointer-events:none}
