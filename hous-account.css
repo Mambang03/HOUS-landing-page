@@ -9,14 +9,14 @@ Editorial Light Luxury Theme (Clean White Canvas & Warm Amber Accents)
 --card: #ffffff;
 --card-tint: #f6f6f7;
 --ink: #121215;
---ink-soft: #2a2b2f;
+--ink-soft: #e94e0b;
 --muted: #6a6c72;
 --line: rgba(0, 0, 0, 0.14);
 --line-strong: rgba(0, 0, 0, 0.20);
---amber: #6b6e75;
---amber-deep: #2a2b2f;
---amber-soft: rgba(0, 0, 0, 0.04);
---amber-border: rgba(0, 0, 0, 0.14);
+--amber: #e94e0b;
+--amber-deep: #e94e0b;
+--amber-soft: rgba(233, 78, 11, 0.09);
+--amber-border: rgba(233, 78, 11, 0.28);
 --green: #059669;
 --green-soft: rgba(5, 150, 105, 0.10);
 --red: #dc2626;
@@ -204,30 +204,51 @@ color: var(--amber-deep);
 
 /* Hero / Intro Section */
 .intro {
-display: grid;
-grid-template-columns: 1.25fr 0.85fr;
-gap: clamp(28px, 5vw, 56px);
-align-items: center;
-margin-bottom: clamp(44px, 6vw, 72px);
+display: block;
+margin-bottom: clamp(28px, 4vw, 44px);
 }
 
-@media (max-width: 900px) {
-.intro {
-grid-template-columns: 1fr;
+.intro-copy-wrap {
+max-width: 900px;
+}
+
+.intro-heading-row {
+display: flex;
+align-items: center;
+gap: clamp(18px, 3vw, 30px);
+}
+
+.intro-logo {
+width: clamp(76px, 10vw, 118px);
+height: clamp(76px, 10vw, 118px);
+object-fit: contain;
+flex: none;
+}
+
+@media (max-width: 600px) {
+.intro-heading-row {
+align-items: flex-start;
+gap: 14px;
+}
+.intro-logo {
+width: 64px;
+height: 64px;
 }
 }
 
 .intro h1 {
-font-family: var(--font-serif);
-font-size: clamp(3rem, 6.5vw, 4.8rem);
-font-weight: 400;
+font-family: var(--font-sans);
+font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+font-weight: 500;
 line-height: 0.98;
-letter-spacing: -0.01em;
+letter-spacing: -0.055em;
+text-transform: uppercase;
 color: var(--ink);
 }
 
 .intro h1 em {
 font-style: italic;
+font-weight: 400;
 color: var(--amber-deep);
 }
 
@@ -259,6 +280,7 @@ color: var(--ink-soft);
 
 /* Editorial Membership Card Graphic */
 .intro-art {
+display: none;
 position: relative;
 border-radius: var(--radius-xl);
 background: linear-gradient(145deg, #ffffff 0%, #f1f1f2 100%);
@@ -884,7 +906,7 @@ box-shadow: var(--shadow-sm);
 
 .plan-card.featured {
 border: 1.5px solid var(--amber);
-background: linear-gradient(145deg, rgba(0, 0, 0, 0.08) 0%, #ffffff 100%);
+background: linear-gradient(145deg, rgba(233, 78, 11, 0.06) 0%, #ffffff 100%);
 box-shadow: 0 12px 28px rgba(0, 0, 0, 0.11);
 }
 
@@ -1140,7 +1162,7 @@ box-shadow: var(--shadow-md);
 
 .dash-widget.next-booking {
 border: 1.5px solid var(--amber-border);
-background: linear-gradient(155deg, rgba(0, 0, 0, 0.08) 0%, #ffffff 100%);
+background: linear-gradient(155deg, rgba(233, 78, 11, 0.06) 0%, #ffffff 100%);
 }
 
 .widget-title {
