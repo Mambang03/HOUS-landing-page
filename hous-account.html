@@ -491,13 +491,9 @@
             })
             .finally(function () { btn.disabled = false; });
         } else {
-          setTimeout(function () {
-            msg.textContent = '✓ Receipt submitted for manual review.';
-            msg.className = 'payment-message ok';
-            appendHistory('PENDING REVIEW');
-            $('paymentForm').reset();
-            btn.disabled = false;
-          }, 500);
+          msg.textContent = 'Your receipt has NOT been submitted. The payment service is unavailable or you are using a preview session. Please sign in with your HOUS account and try again when the service is available. Your form has been preserved.';
+          msg.className = 'payment-message error';
+          btn.disabled = false;
         }
       });
 
