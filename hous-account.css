@@ -5,18 +5,18 @@ Editorial Light Luxury Theme (Clean White Canvas & Warm Amber Accents)
 
 :root {
 --bg: #ffffff;
---bg-soft: #f7f7f8;
+--bg-soft: #f1f1f2;
 --card: #ffffff;
---card-tint: #fafafa;
+--card-tint: #f6f6f7;
 --ink: #121215;
---ink-soft: #3a3a42;
---muted: #6c6c75;
---line: rgba(18, 18, 21, 0.10);
---line-strong: rgba(18, 18, 21, 0.18);
---amber: #f59e0b;
---amber-deep: #d97706;
---amber-soft: rgba(245, 158, 11, 0.09);
---amber-border: rgba(245, 158, 11, 0.38);
+--ink-soft: #2a2b2f;
+--muted: #6a6c72;
+--line: rgba(0, 0, 0, 0.14);
+--line-strong: rgba(0, 0, 0, 0.20);
+--amber: #6b6e75;
+--amber-deep: #2a2b2f;
+--amber-soft: rgba(0, 0, 0, 0.04);
+--amber-border: rgba(0, 0, 0, 0.14);
 --green: #059669;
 --green-soft: rgba(5, 150, 105, 0.10);
 --red: #dc2626;
@@ -26,8 +26,8 @@ Editorial Light Luxury Theme (Clean White Canvas & Warm Amber Accents)
 --radius-xl: 24px;
 --radius-lg: 18px;
 --radius-md: 12px;
---font-sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
---font-serif: 'Instrument Serif', Georgia, serif;
+--font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+--font-serif: 'Bebas Neue', sans-serif;
 }
 
 /* Reset & Base */
@@ -51,9 +51,7 @@ color: var(--ink);
 line-height: 1.6;
 -webkit-font-smoothing: antialiased;
 overflow-x: hidden;
-background-image:
-radial-gradient(900px 440px at 92% -4%, rgba(245, 158, 11, 0.07), transparent 62%),
-radial-gradient(700px 420px at 6% 28%, rgba(18, 18, 21, 0.025), transparent 65%);
+background-image: none;
 }
 
 a {
@@ -68,7 +66,7 @@ display: none !important;
 /* Top Barber Signature Strip */
 .top-line {
 height: 5px;
-background: linear-gradient(90deg, var(--ink) 0%, var(--amber) 48%, #fbbf24 72%, var(--ink) 100%);
+background: repeating-linear-gradient(45deg, var(--amber) 0 12px, #181818 12px 24px);
 }
 
 /* Sticky Glassmorphism Navigation */
@@ -156,14 +154,14 @@ color: #ffffff;
 font-size: 0.78rem;
 font-weight: 700;
 letter-spacing: 0.07em;
-box-shadow: 0 6px 16px rgba(245, 158, 11, 0.24);
+box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
 transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .header-cta:hover {
 background: var(--amber-deep);
 transform: translateY(-1px);
-box-shadow: 0 10px 22px rgba(245, 158, 11, 0.32);
+box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
 }
 
 @media (max-width: 780px) {
@@ -263,7 +261,7 @@ color: var(--ink-soft);
 .intro-art {
 position: relative;
 border-radius: var(--radius-xl);
-background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%);
+background: linear-gradient(145deg, #ffffff 0%, #f1f1f2 100%);
 border: 1px solid var(--amber-border);
 padding: 34px;
 min-height: 265px;
@@ -277,7 +275,7 @@ box-shadow: var(--shadow-lg);
 .art-orbit {
 position: absolute;
 border-radius: 50%;
-border: 1px solid rgba(245, 158, 11, 0.25);
+border: 1px solid rgba(0, 0, 0, 0.25);
 pointer-events: none;
 }
 
@@ -536,14 +534,14 @@ font-weight: 700;
 letter-spacing: 0.08em;
 cursor: pointer;
 margin-top: 6px;
-box-shadow: 0 8px 20px rgba(245, 158, 11, 0.24);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
 transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .primary-btn:hover:not(:disabled) {
 background: var(--amber-deep);
 transform: translateY(-1px);
-box-shadow: 0 12px 26px rgba(245, 158, 11, 0.32);
+box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
 }
 
 .primary-btn:disabled {
@@ -641,7 +639,7 @@ word-break: break-word;
 }
 
 .live-subscription {
-background: linear-gradient(145deg, #fffbeb 0%, #ffffff 100%);
+background: linear-gradient(145deg, #f1f1f2 0%, #ffffff 100%);
 border: 1px solid var(--amber-border);
 border-radius: var(--radius-lg);
 padding: 20px;
@@ -886,8 +884,8 @@ box-shadow: var(--shadow-sm);
 
 .plan-card.featured {
 border: 1.5px solid var(--amber);
-background: linear-gradient(145deg, rgba(245, 158, 11, 0.08) 0%, #ffffff 100%);
-box-shadow: 0 12px 28px rgba(245, 158, 11, 0.11);
+background: linear-gradient(145deg, rgba(0, 0, 0, 0.08) 0%, #ffffff 100%);
+box-shadow: 0 12px 28px rgba(0, 0, 0, 0.11);
 }
 
 .plan-card-top {
@@ -1072,7 +1070,7 @@ font-size: 1.55rem;
 display: grid;
 place-items: center;
 flex: none;
-box-shadow: 0 8px 18px rgba(245, 158, 11, 0.25);
+box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
 }
 
 .subscription-status {
@@ -1142,7 +1140,7 @@ box-shadow: var(--shadow-md);
 
 .dash-widget.next-booking {
 border: 1.5px solid var(--amber-border);
-background: linear-gradient(155deg, rgba(245, 158, 11, 0.08) 0%, #ffffff 100%);
+background: linear-gradient(155deg, rgba(0, 0, 0, 0.08) 0%, #ffffff 100%);
 }
 
 .widget-title {
