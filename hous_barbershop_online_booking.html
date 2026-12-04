@@ -2010,10 +2010,7 @@ fbq('track', 'PageView');
     clearErrs();
     selected = [0];
     discountAmount = 0;
-    $('applyPromoBtn').textContent = 'Apply';
-    $('applyPromoBtn').style.background = '';
-    $('applyPromoBtn').style.borderColor = '';
-    $('applyPromoBtn').style.color = '';
+
     document.querySelectorAll('.svc-pill-card').forEach(function (c, idx) {
       var on = idx === 0;
       c.classList.toggle('selected', on);
