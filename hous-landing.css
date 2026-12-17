@@ -891,3 +891,60 @@ footer .foot-bottom a:hover{border-bottom-color:var(--accent)}
 #servis .svc-card.selected {
   background: #d0cec7;
 }
+
+
+/* Dedicated destination pages: keep the home layout focused while retaining
+   its existing hidden service DOM for the legacy selection script. */
+body[data-page="home"] #membership,
+body[data-page="home"] #servis{display:none!important}
+
+/* ===== HOUS CHOOSE A SERVICE PAGE ===== */
+.choice-page{background:#f2f0eb;min-height:70vh;padding:34px 0 56px;color:#111}
+.choice-intro{margin-bottom:18px}
+.choice-intro .kicker{margin-bottom:7px}
+.choice-intro h1{font-size:clamp(2rem,4vw,3rem);line-height:1;letter-spacing:-.065em;font-weight:600}
+.choice-intro p{font-size:.78rem;color:#555;margin-top:8px}
+.choice-list{display:grid;gap:9px}
+.choice-card{display:grid;grid-template-columns:minmax(180px,1.05fr) minmax(0,1fr) minmax(105px,.42fr);min-height:148px;border:1px solid #c7c4bd;background:#f2f0eb;color:#111;text-decoration:none;transition:background .22s,border-color .22s,transform .22s}
+.choice-card:hover{background:#fff;border-color:#777;transform:translateY(-2px)}
+.choice-image{width:100%;height:100%;min-height:148px;object-fit:cover;filter:grayscale(100%)}
+.choice-copy{padding:17px 20px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.choice-copy h2{font-size:clamp(1.2rem,2.1vw,1.65rem);line-height:1;letter-spacing:-.045em;font-weight:700}
+.choice-copy>p{font-size:.75rem;margin:5px 0 10px;color:#444}
+.choice-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.choice-tags span{padding:3px 6px;background:#e6e3dc;font-size:.48rem;letter-spacing:.1em;color:#555}
+.choice-copy ul{padding-left:15px;margin:0;color:#555;font-size:.63rem;line-height:1.65}
+.choice-price{border-left:1px solid #c7c4bd;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:15px 14px}
+.choice-price small{font-size:.58rem;color:#555}
+.choice-price strong{font-size:1.35rem;line-height:1;letter-spacing:-.05em}
+.choice-arrow{align-self:flex-end;width:38px;height:38px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:1.15rem;transition:background .2s,transform .2s}
+.choice-card:hover .choice-arrow{background:#555;transform:translateX(3px)}
+.choice-consult{margin-top:14px;padding:23px 25px;background:#111;color:#fff;display:grid;grid-template-columns:1fr 1.2fr auto;align-items:center;gap:20px}
+.choice-consult h2{font-size:1rem;letter-spacing:.08em;line-height:1.3}
+.choice-consult p{font-size:.65rem;color:#c9c9c9;max-width:300px}
+.choice-consult a{display:inline-flex;align-items:center;gap:16px;padding:12px 15px;border:1px solid #aaa;color:#fff;text-decoration:none;font-size:.55rem;letter-spacing:.1em;white-space:nowrap}
+.choice-consult a:hover{background:#fff;color:#111}
+/* ===== STANDALONE MEMBERSHIP PAGE ===== */
+.membership-page{background:#f2f0eb;min-height:70vh;padding:54px 0 70px}
+.membership-page .membership-heading{margin-bottom:30px}
+.membership-page .subscription-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.membership-page .subscription-plan{border:1px solid #c7c4bd;background:#e8e6e0;padding:25px;min-height:300px;display:flex;flex-direction:column}
+.membership-page .subscription-plan-featured{background:#111;color:#fff;border-color:#111}
+.membership-page .subscription-plan-top{display:flex;justify-content:space-between;gap:10px;font-size:.58rem;letter-spacing:.12em}
+.membership-page .subscription-plan-number{color:#777}
+.membership-page .subscription-plan-featured .subscription-plan-number{color:#aaa}
+.membership-page .subscription-plan h2{font-size:1.6rem;letter-spacing:-.05em;margin:26px 0 5px}
+.membership-page .subscription-price{font-size:2rem;letter-spacing:-.06em;font-weight:600}
+.membership-page .subscription-price span{font-size:.72rem;letter-spacing:0;font-weight:400}
+.membership-page .subscription-description{font-size:.75rem;color:#666;margin:10px 0 15px}
+.membership-page .subscription-plan-featured .subscription-description{color:#c7c7c7}
+.membership-page .subscription-plan ul{padding-left:17px;font-size:.7rem;line-height:1.9;color:#555;margin:0 0 20px}
+.membership-page .subscription-plan-featured ul{color:#ddd}
+.membership-page .subscription-status{display:block;margin-top:auto;padding-top:13px;border-top:1px solid #c7c4bd;font-size:.55rem;letter-spacing:.1em;font-weight:700}
+.membership-page .subscription-plan-featured .subscription-status{border-color:#444}
+.membership-page .subscription-payment-note{display:flex;align-items:center;gap:16px;margin-top:18px;padding:18px;border:1px solid #c7c4bd;background:#e8e6e0}
+.membership-page .subscription-note-mark{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid #aaa;font-family:'Bebas Neue',sans-serif;font-size:1.2rem}
+.membership-page .subscription-payment-note p{font-size:.68rem;line-height:1.7;color:#555;margin:0}
+.membership-page .subscription-footnote{font-size:.6rem;line-height:1.7;color:#777;margin-top:16px}
+.membership-page .membership-page-cta{margin-top:20px}
+@media(max-width:700px){.choice-page{padding:27px 0 42px}.choice-card{grid-template-columns:112px minmax(0,1fr);min-height:0}.choice-image{min-height:160px;height:100%}.choice-copy{padding:13px 12px}.choice-copy h2{font-size:1.05rem}.choice-copy>p{font-size:.66rem}.choice-copy ul{font-size:.56rem}.choice-price{grid-column:1/-1;border-left:0;border-top:1px solid #c7c4bd;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:10px 13px}.choice-price strong{font-size:1.1rem}.choice-arrow{width:32px;height:32px}.choice-consult{grid-template-columns:1fr;gap:9px;padding:19px}.choice-consult a{justify-content:space-between}.membership-page{padding:38px 0 50px}.membership-page .subscription-plans{grid-template-columns:1fr}.membership-page .subscription-plan{min-height:270px;padding:21px}}
