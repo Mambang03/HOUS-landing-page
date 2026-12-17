@@ -1338,3 +1338,87 @@ body[data-page="home"] #servis{display:none!important}
 .coverage-map-fallback strong{font-size:.7rem;letter-spacing:.14em}.coverage-map-fallback p{font-size:.65rem;color:#aaa69c;line-height:1.8}.coverage-map-fallback a{color:#d4a866;font-size:.6rem}
 @media(max-width:850px){.hous-coverage-map-section{padding:62px 0}.coverage-map-heading{grid-template-columns:1fr;gap:16px}.coverage-map-heading h2{font-size:4rem}.coverage-map-layout{grid-template-columns:1fr}.coverage-map-canvas-wrap,.hous-coverage-map{min-height:390px}.coverage-map-sidebar{border-left:0;border-top:1px solid #33352f;padding:22px 18px}.coverage-map-sidebar h3{font-size:2rem}.coverage-location-list{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.coverage-map-legend{margin-top:15px}}
 @media(max-width:480px){.hous-coverage-map-section{padding:52px 0}.coverage-map-heading h2{font-size:3.55rem}.coverage-map-topbar{padding:0 12px}.coverage-map-topnote{font-size:.42rem}.coverage-map-canvas-wrap,.hous-coverage-map{min-height:340px}.coverage-map-sidebar{padding:20px 14px}.coverage-location-list{grid-template-columns:1fr}.coverage-map-footer{font-size:.38rem;padding:11px 10px}}
+
+
+/* ===== COVERAGE MAP — SLIM HORIZONTAL STRIP ===== */
+.hous-coverage-map-section{
+  padding:0;
+  background:#111210;
+}
+.hous-coverage-map-section>.container{
+  width:100%;
+  max-width:none;
+  padding:0;
+}
+.coverage-map-heading{display:none}
+.coverage-map-shell{
+  position:relative;
+  width:100%;
+  border:0;
+  box-shadow:none;
+  background:#111210;
+}
+.coverage-map-topbar{
+  position:absolute;
+  z-index:5;
+  top:0;
+  left:0;
+  right:0;
+  height:38px;
+  padding:0 clamp(18px,5vw,76px);
+  border:0;
+  background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.15));
+  pointer-events:none;
+}
+.coverage-map-live,.coverage-map-topnote{
+  color:#eeeae1;
+  font-size:.47rem;
+  letter-spacing:.14em;
+}
+.coverage-map-layout{display:block;min-height:0}
+.coverage-map-canvas-wrap{
+  width:100%;
+  height:clamp(190px,17vw,270px);
+  min-height:0;
+  background:#111210;
+}
+.hous-coverage-map{
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.coverage-map-loading{font-size:.55rem}
+.coverage-map-compass{display:none}
+.coverage-map-sidebar{display:none}
+.coverage-map-footer{
+  min-height:25px;
+  padding:7px clamp(18px,5vw,76px);
+  background:#111210;
+  border-top:1px solid rgba(255,255,255,.08);
+  font-size:.38rem;
+  letter-spacing:.09em;
+}
+.coverage-map-disclaimer{
+  max-width:1180px;
+  margin:0 auto;
+  padding:8px 20px 10px;
+  color:#777970;
+  font-size:.48rem;
+  text-align:center;
+}
+.hous-map-marker{width:24px;height:24px}
+.hous-map-marker-core{left:7px;top:7px;width:10px;height:10px}
+.hous-map-popup{min-width:130px}
+@media(max-width:700px){
+  .coverage-map-topbar{height:34px;padding:0 14px}
+  .coverage-map-live,.coverage-map-topnote{font-size:.39rem;letter-spacing:.09em}
+  .coverage-map-canvas-wrap{height:190px;min-height:0}
+  .hous-coverage-map{min-height:0}
+  .coverage-map-footer{padding:7px 13px;font-size:.34rem}
+  .coverage-map-disclaimer{padding:7px 14px 9px;font-size:.43rem}
+}
+@media(max-width:380px){
+  .coverage-map-canvas-wrap{height:170px}
+  .coverage-map-topnote{font-size:.35rem}
+}
