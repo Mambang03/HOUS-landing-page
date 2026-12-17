@@ -895,7 +895,6 @@ footer .foot-bottom a:hover{border-bottom-color:var(--accent)}
 
 /* Dedicated destination pages: keep the home layout focused while retaining
    its existing hidden service DOM for the legacy selection script. */
-body[data-page="home"] #membership,
 body[data-page="home"] #servis{display:none!important}
 
 /* ===== HOUS CHOOSE A SERVICE PAGE ===== */
