@@ -37,6 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hous-landing.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.22.0/dist/maplibre-gl.css">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -122,6 +123,27 @@ fbq('track', 'PageView');
     </div>
   </section>
 
+<!-- HOUS SERVICE COVERAGE MAP -->
+<section class="hous-coverage-map-section" id="coverage" aria-labelledby="coverage-title">
+<div class="container">
+<div class="coverage-map-heading"><div><p class="kicker">YOUR PLACE. OUR SERVICE.</p><h2 id="coverage-title">WHERE WE<br><span>COME TO YOU.</span></h2></div><p>From our home base in Kuang to selected neighbourhoods across Selangor and Kuala Lumpur. Explore the areas currently featured in our service coverage.</p></div>
+<div class="coverage-map-shell">
+<div class="coverage-map-topbar"><div class="coverage-map-live"><span></span> HOUS SERVICE AREAS</div><span class="coverage-map-topnote">SELANGOR · KUALA LUMPUR</span></div>
+<div class="coverage-map-layout">
+<div class="coverage-map-canvas-wrap"><div id="housCoverageMap" class="hous-coverage-map" role="application" aria-label="Interactive map showing HOUS Men Salon studio and service coverage areas"><div class="coverage-map-loading">Loading coverage map…</div></div><div class="coverage-map-compass" aria-hidden="true">N<br>↑</div></div>
+<aside class="coverage-map-sidebar"><p class="coverage-sidebar-kicker">OUR LOCATIONS</p><h3>Find your<br>neighbourhood.</h3><p class="coverage-sidebar-desc">Select a location to focus the map.</p>
+<div class="coverage-location-list">
+<button class="coverage-location is-studio" type="button" data-location="kuang"><span class="coverage-location-dot"></span><span><strong>Kuang</strong><small>HOUS Studio · Home Base</small></span><span class="coverage-location-arrow">↗</span></button>
+<button class="coverage-location" type="button" data-location="sungai-buloh"><span class="coverage-location-dot"></span><span><strong>Sungai Buloh</strong><small>Home service area</small></span><span class="coverage-location-arrow">↗</span></button>
+<button class="coverage-location" type="button" data-location="puncak-alam"><span class="coverage-location-dot"></span><span><strong>Puncak Alam</strong><small>Home service area</small></span><span class="coverage-location-arrow">↗</span></button>
+<button class="coverage-location" type="button" data-location="damansara"><span class="coverage-location-dot"></span><span><strong>Damansara</strong><small>Home service area</small></span><span class="coverage-location-arrow">↗</span></button>
+<button class="coverage-location" type="button" data-location="mont-kiara"><span class="coverage-location-dot"></span><span><strong>Mont Kiara</strong><small>Home service area</small></span><span class="coverage-location-arrow">↗</span></button>
+</div>
+<div class="coverage-map-legend"><span class="coverage-legend-studio"></span> HOUS STUDIO <span class="coverage-legend-area"></span> COVERAGE AREA</div>
+<a class="coverage-google-link" href="https://share.google/3z2LpjOXQcZCUENe7" target="_blank" rel="noopener noreferrer">FIND HOUS ON GOOGLE MAPS <span>↗</span></a>
+</aside></div><div class="coverage-map-footer"><span>MAP DATA © OPENSTREETMAP CONTRIBUTORS</span><span>POWERED BY OPENFREEMAP &amp; MAPLIBRE</span></div></div>
+<p class="coverage-map-disclaimer">Pins indicate the neighbourhoods we serve, not exact customer addresses. Availability may vary by appointment and location — contact HOUS to confirm your area.</p>
+</div></section>
 <section id="waktu-operasi" class="hours-section">
     <div class="container">
       <div class="section-head">
@@ -1185,6 +1207,34 @@ fbq('track', 'PageView');
       if(event.key==='Enter'||event.key===' '){event.preventDefault();reveal();}
     });
   });
+})();
+</script>
+<script type="module">
+(function(){
+var el=document.getElementById('housCoverageMap');if(!el)return;
+var places=[
+{id:'kuang',name:'Kuang',kind:'HOUS STUDIO · HOME BASE',coords:[101.55410,3.25940],studio:true,desc:'HOUS Men Salon & Collective Studio, Kuang, Selangor.'},
+{id:'sungai-buloh',name:'Sungai Buloh',kind:'HOME SERVICE AREA',coords:[101.56100,3.21000],desc:'Private grooming appointments in the Sungai Buloh area.'},
+{id:'puncak-alam',name:'Puncak Alam',kind:'HOME SERVICE AREA',coords:[101.42793,3.23890],desc:'Private grooming appointments in the Puncak Alam area.'},
+{id:'damansara',name:'Damansara',kind:'HOME SERVICE AREA',coords:[101.62312,3.13806],desc:'Private grooming appointments in the Damansara area.'},
+{id:'mont-kiara',name:'Mont Kiara',kind:'HOME SERVICE AREA',coords:[101.65076,3.16866],desc:'Private grooming appointments in the Mont Kiara area.'}
+];
+function fallback(){el.innerHTML='<div class="coverage-map-fallback"><strong>HOUS SERVICE AREAS</strong><p>Kuang · Sungai Buloh · Puncak Alam · Damansara · Mont Kiara</p><a href="https://share.google/3z2LpjOXQcZCUENe7" target="_blank" rel="noopener">Open HOUS on Google Maps ↗</a></div>'}
+import('https://unpkg.com/maplibre-gl@^6.22.0/dist/maplibre-gl.mjs').then(function(lib){
+var map=new lib.Map({container:el,style:'https://tiles.openfreemap.org/styles/dark',center:[101.57,3.20],zoom:9,pitch:24,bearing:-8,attributionControl:true});
+map.addControl(new lib.NavigationControl({showCompass:true}),'top-right');map.addControl(new lib.ScaleControl({maxWidth:100,unit:'metric'}),'bottom-left');
+var markers={};
+places.forEach(function(p){
+var node=document.createElement('button');node.type='button';node.className='hous-map-marker'+(p.studio?' is-studio':'');node.setAttribute('aria-label',p.name+(p.studio?', HOUS studio':', service area'));node.innerHTML='<span class="hous-map-marker-pulse"></span><span class="hous-map-marker-core"></span>';
+var popup=new lib.Popup({offset:20,closeButton:true,closeOnClick:false,maxWidth:'230px'}).setHTML('<div class="hous-map-popup"><span>'+p.kind+'</span><strong>'+p.name+'</strong><p>'+p.desc+'</p>'+(p.studio?'<a href="https://share.google/3z2LpjOXQcZCUENe7" target="_blank" rel="noopener">GOOGLE MAPS ↗</a>':'')+'</div>');
+markers[p.id]=new lib.Marker({element:node,anchor:'center'}).setLngLat(p.coords).setPopup(popup).addTo(map);
+node.addEventListener('click',function(){activate(p.id,false)});
+});
+function activate(id,openPopup){var p=places.find(function(x){return x.id===id});if(!p)return;document.querySelectorAll('.coverage-location').forEach(function(b){b.classList.toggle('is-active',b.getAttribute('data-location')===id)});map.flyTo({center:p.coords,zoom:p.studio?12.2:11.2,speed:.8,curve:1.35,essential:true});if(openPopup)markers[id].togglePopup()}
+document.querySelectorAll('.coverage-location').forEach(function(b){b.addEventListener('click',function(){activate(b.getAttribute('data-location'),true)})});
+map.on('load',function(){var bounds=new lib.LngLatBounds();places.forEach(function(p){bounds.extend(p.coords)});map.fitBounds(bounds,{padding:{top:65,bottom:65,left:55,right:55},maxZoom:9.7,duration:850});el.classList.add('is-map-ready');var loading=el.querySelector('.coverage-map-loading');if(loading)loading.remove();document.querySelector('.coverage-location[data-location="kuang"]').classList.add('is-active')});
+map.on('error',function(e){if(e&&e.error)console.warn('HOUS coverage map:',e.error)});window.addEventListener('resize',function(){map.resize()});
+}).catch(function(e){console.warn('HOUS coverage map could not load:',e);fallback()});
 })();
 </script>
 </body>
