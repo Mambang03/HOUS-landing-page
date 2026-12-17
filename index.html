@@ -1225,7 +1225,7 @@ var map=new lib.Map({container:el,style:'https://tiles.openfreemap.org/styles/da
 map.addControl(new lib.NavigationControl({showCompass:true}),'top-right');map.addControl(new lib.ScaleControl({maxWidth:100,unit:'metric'}),'bottom-left');
 var markers={};
 places.forEach(function(p){
-var node=document.createElement('button');node.type='button';node.className='hous-map-marker'+(p.studio?' is-studio':'');node.setAttribute('aria-label',p.name+(p.studio?', HOUS studio':', service area'));node.innerHTML='<span class="hous-map-marker-pulse"></span><span class="hous-map-marker-core"></span>';
+var node=document.createElement('button');node.type='button';node.className='hous-map-marker'+(p.studio?' is-studio':'');node.setAttribute('aria-label',p.name+(p.studio?', HOUS studio':', service area'));node.innerHTML='<span class="hous-map-marker-pulse"></span><span class="hous-map-marker-core"></span><span class="hous-map-marker-label">'+p.name+'</span>';
 var popup=new lib.Popup({offset:20,closeButton:true,closeOnClick:false,maxWidth:'230px'}).setHTML('<div class="hous-map-popup"><span>'+p.kind+'</span><strong>'+p.name+'</strong><p>'+p.desc+'</p>'+(p.studio?'<a href="https://share.google/3z2LpjOXQcZCUENe7" target="_blank" rel="noopener">GOOGLE MAPS ↗</a>':'')+'</div>');
 markers[p.id]=new lib.Marker({element:node,anchor:'center'}).setLngLat(p.coords).setPopup(popup).addTo(map);
 node.addEventListener('click',function(){activate(p.id,false)});
