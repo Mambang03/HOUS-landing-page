@@ -79,27 +79,27 @@ fbq('track', 'PageView');
 </header>
 
 <main id="main-content">
-  <section class="hero" id="atas">
+  <section class="hero hero-video-hero" id="atas" aria-label="HOUS private men's grooming">
+    <div class="hero-video-media" aria-hidden="true">
+      <video class="hero-background-video" id="heroBackgroundVideo" muted loop playsinline preload="metadata" poster="asset/hero%20background.png" disablepictureinpicture>
+        <source src="asset/video%20BG.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-video-overlay" aria-hidden="true"></div>
     <div class="container hero-layout">
       <div class="hero-copy">
-        <p class="kicker">PRIVATE MEN’S GROOMING · DAMANSARA & KUALA LUMPUR</p>
+        <p class="kicker">PRIVATE MEN’S GROOMING · DAMANSARA &amp; KUALA LUMPUR</p>
         <h1>YOUR TIME.<br>YOUR PLACE.<br><span>YOUR HOUS.</span></h1>
-        <p class="hero-sub">Private men’s grooming, delivered to your door. Thoughtful service, considered details and a style that stays yours.</p>
+        <p class="hero-sub">Private men’s grooming, delivered to your door.</p>
         <div class="hero-cta">
-          <a class="btn" href="hous_barbershop_online_booking.html" target="_blank" rel="noopener">Book HOUS Now <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-outline" href="membership.html">Explore Membership</a>
+          <a class="btn" href="hous_barbershop_online_booking.html">BOOK HOUS NOW <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline" href="membership.html">EXPLORE MEMBERSHIP</a>
         </div>
-        <div class="hero-service-list"><span>HAIRCUT</span><span>PERM</span><span>KERATIN</span><span>CHEMICAL</span><span>TREATMENT</span><span>STYLING</span></div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-slider" id="heroSlider" role="region" aria-label="HOUS grooming gallery">
-          <img class="slide active" src="asset/hero-9.jpeg" alt="Private grooming experience at HOUS" width="960" height="600">
-          <img class="slide" src="asset/haircut.jpeg" alt="Haircut at HOUS Men Salon" width="960" height="600" loading="lazy">
-          <img class="slide" src="asset/hairwash3.jpeg" alt="Hair wash and scalp treatment at HOUS" width="960" height="600" loading="lazy">
-          <img class="slide" src="asset/variety.jpeg" alt="Styling at HOUS Men Salon" width="960" height="600" loading="lazy">
-          <div class="dots" id="heroDots"></div>
+        <div class="hero-service-list" aria-label="Available grooming services">
+          <span>HAIRCUT</span><span>PERM</span><span>KERATIN</span><span>COLOUR</span><span>TREATMENT</span><span>STYLING</span>
         </div>
-        <div class="hero-image-caption"><span>01 / THE HOUS EXPERIENCE</span><span>AT YOUR HOME / HOTEL / OFFICE</span></div>
+        <div class="hero-location"><span>AT YOUR HOME</span><i>/</i><span>HOTEL</span><i>/</i><span>OFFICE</span><b aria-hidden="true">→</b></div>
+        <p class="hero-footnote">MORE THAN A HAIRCUT.</p>
       </div>
     </div>
   </section>
@@ -978,100 +978,36 @@ fbq('track', 'PageView');
 })();
 </script>
 
-<!-- ===== HERO SLIDER ===== -->
+<!-- ===== RESPONSIVE HERO VIDEO ===== -->
 <script>
 (function () {
-  var box = document.getElementById('heroSlider');
-  if (!box) return;
+  var video = document.getElementById('heroBackgroundVideo');
+  if (!video) return;
 
-  var slides = Array.prototype.slice.call(box.querySelectorAll('.slide'));
-  var dotsWrap = document.getElementById('heroDots');
-  if (!slides.length) return;
-
-  var INTERVAL = 3500;
-  var cur = 0;
-  var timer = null;
-  var hover = false;
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dots = [];
+  var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var saveData = !!(connection && connection.saveData);
 
-  function go(n) {
-    cur = (n + slides.length) % slides.length;
-    slides.forEach(function (slide, i) {
-      slide.classList.toggle('active', i === cur);
-    });
-    dots.forEach(function (dot, i) {
-      dot.classList.toggle('on', i === cur);
-      dot.setAttribute('aria-current', i === cur ? 'true' : 'false');
-    });
+  video.muted = true;
+  video.playsInline = true;
+
+  if (reduceMotion || saveData) {
+    video.preload = 'none';
+    video.classList.add('is-static');
+    return;
   }
 
-  function stop() {
-    if (timer) {
-      window.clearInterval(timer);
-      timer = null;
-    }
-  }
-
-  function start() {
-    if (reduceMotion || hover || document.hidden || timer || slides.length < 2) return;
-    timer = window.setInterval(function () {
-      go(cur + 1);
-    }, INTERVAL);
-  }
-
-  function restart() {
-    stop();
-    start();
-  }
-
-  if (dotsWrap) {
-    dotsWrap.innerHTML = '';
-    slides.forEach(function (_, i) {
-      var dot = document.createElement('button');
-      dot.type = 'button';
-      dot.setAttribute('aria-label', 'Show hero image ' + (i + 1));
-      dot.addEventListener('click', function () {
-        go(i);
-        restart();
-      });
-      dotsWrap.appendChild(dot);
-      dots.push(dot);
+  var playAttempt = video.play();
+  if (playAttempt && typeof playAttempt.catch === 'function') {
+    playAttempt.catch(function () {
+      video.classList.add('is-static');
     });
   }
 
-  box.addEventListener('mouseenter', function () {
-    hover = true;
-    stop();
+  video.addEventListener('error', function () {
+    video.classList.add('is-static');
   });
-  box.addEventListener('mouseleave', function () {
-    hover = false;
-    start();
-  });
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stop();
-    else start();
-  });
-
-  var touchStartX = null;
-  box.addEventListener('touchstart', function (e) {
-    if (e.touches && e.touches.length) touchStartX = e.touches[0].clientX;
-    stop();
-  }, { passive: true });
-
-  box.addEventListener('touchend', function (e) {
-    if (touchStartX !== null && e.changedTouches && e.changedTouches.length) {
-      var deltaX = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(deltaX) > 40) go(cur + (deltaX < 0 ? 1 : -1));
-    }
-    touchStartX = null;
-    start();
-  }, { passive: true });
-
-  go(0);
-  start();
 })();
 </script>
 
