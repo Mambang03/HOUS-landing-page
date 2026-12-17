@@ -1422,3 +1422,30 @@ body[data-page="home"] #servis{display:none!important}
   .coverage-map-canvas-wrap{height:170px}
   .coverage-map-topnote{font-size:.35rem}
 }
+
+
+/* Persistent location labels for the slim coverage map */
+.hous-map-marker{overflow:visible}
+.hous-map-marker-label{
+  position:absolute;
+  left:23px;
+  top:50%;
+  transform:translateY(-50%);
+  display:block;
+  padding:4px 7px 3px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:2px;
+  background:rgba(15,16,15,.88);
+  color:#f4f1e9;
+  font-family:'Poppins',sans-serif;
+  font-size:8px;
+  font-weight:600;
+  line-height:1.2;
+  letter-spacing:.08em;
+  white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,.28);
+  pointer-events:none;
+}
+@media(max-width:480px){
+  .hous-map-marker-label{left:20px;padding:3px 5px;font-size:7px;letter-spacing:.04em}
+}
