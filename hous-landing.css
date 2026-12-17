@@ -1202,3 +1202,95 @@ body[data-page="home"] #servis{display:none!important}
   .hero-background-video{visibility:hidden!important}
   .hero-video-overlay{background:linear-gradient(90deg,rgba(242,240,235,.9),rgba(242,240,235,.3))}
 }
+
+
+/* ===== HOUS GROOMING MENU PAGE ===== */
+.grooming-page{background:#f2f0eb;color:#171715}
+.grooming-hero{position:relative;min-height:570px;display:flex;align-items:center;overflow:hidden;background:#191918;color:#fff;isolation:isolate}
+.grooming-hero-photo{position:absolute;z-index:-2;inset:0;background:url("asset/hero-8.jpeg") center 42%/cover no-repeat;filter:grayscale(100%)}
+.grooming-hero-overlay{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.88),rgba(10,10,10,.53) 52%,rgba(10,10,10,.08)),linear-gradient(0deg,rgba(0,0,0,.35),transparent 45%)}
+.grooming-hero-content{padding-top:88px;padding-bottom:92px}
+.grooming-eyebrow,.grooming-hero-caption{font-size:.56rem;letter-spacing:.2em;font-weight:600}
+.grooming-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.8rem,10vw,8.7rem);line-height:.84;font-weight:400;margin:23px 0;letter-spacing:.015em}
+.grooming-hero h1 span,.grooming-calculator-heading h2 span{color:#c99b5b}
+.grooming-hero-content>p:not(.grooming-eyebrow){max-width:390px;color:#e0ddd6;font-size:.82rem;line-height:1.8}
+.grooming-scroll-link{display:inline-flex;gap:25px;align-items:center;margin-top:27px;padding:13px 16px;border:1px solid #aaa;color:#fff;text-decoration:none;font-size:.54rem;letter-spacing:.15em}
+.grooming-scroll-link:hover{background:#fff;color:#111}
+.grooming-hero-caption{position:absolute;bottom:20px;left:max(4%,calc((100% - 1240px)/2));color:#ddd8cf;font-size:.46rem}
+.grooming-intro{padding:72px 0 42px}
+.grooming-intro-grid,.grooming-calculator-heading{display:grid;grid-template-columns:1fr .7fr;gap:45px;align-items:end}
+.grooming-intro h2,.grooming-calculator-heading h2,.grooming-housecall h2,.grooming-contact h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.1rem,6vw,5.2rem);font-weight:400;line-height:.88;margin-top:13px}
+.grooming-intro-grid>p,.grooming-calculator-heading>p{font-size:.76rem;line-height:1.9;color:#68645c;max-width:430px}
+.grooming-catalogue{padding-bottom:60px}
+.grooming-category{padding:27px 0 38px;border-top:1px solid #c9c5bc}
+.grooming-category-head{display:grid;grid-template-columns:42px 1fr 1fr;align-items:baseline;gap:12px;margin-bottom:20px}
+.grooming-category-head>span{font-size:.58rem;color:#9b7849;letter-spacing:.13em}
+.grooming-category-head h2{font-size:1.35rem;font-weight:600;letter-spacing:-.045em}
+.grooming-category-head p{font-size:.66rem;color:#77736b}
+.grooming-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grooming-card{min-height:178px;padding:18px 20px;background:#e5e3dd;border:1px solid #d5d1c8;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s,border-color .2s,transform .2s}
+.grooming-card:hover{background:#efede7;border-color:#aaa398;transform:translateY(-2px)}
+.grooming-card-index{font-size:.5rem;letter-spacing:.14em;color:#888278}
+.grooming-card h3{font-size:1.12rem;font-weight:600;letter-spacing:-.04em;margin:9px 0 5px}
+.grooming-card p{font-size:.68rem;line-height:1.7;color:#68645d;max-width:430px}
+.grooming-card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:11px;border-top:1px solid #c9c5bc}
+.grooming-card-meta span{font-size:.5rem;letter-spacing:.13em;color:#77736b}
+.grooming-card-meta strong{font-size:1.08rem;letter-spacing:-.04em}
+.grooming-card-perm{background:#1b1b19;color:#fff;border-color:#1b1b19}
+.grooming-card-perm:hover{background:#292824;border-color:#292824}
+.grooming-card-perm .grooming-card-index{color:#c99b5b}
+.grooming-card-perm p{color:#d0ccc4}
+.grooming-card-perm .grooming-card-meta{border-color:#555149}
+.grooming-card-perm .grooming-card-meta span{color:#c1b9aa}
+.grooming-housecall{background:#d8d3c9;padding:40px 0}
+.grooming-housecall-inner{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+.grooming-housecall h2{font-size:clamp(3.6rem,7vw,6rem);margin:17px 0}
+.grooming-housecall-inner>div:first-child>p:not(.kicker){font-size:.74rem;line-height:1.8;color:#5e5951;max-width:390px}
+.grooming-housecall-tags{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:.5rem;letter-spacing:.12em;color:#716b61}
+.grooming-housecall-price{border-left:1px solid #b9b2a6;padding-left:34px;display:flex;flex-direction:column;align-items:flex-start}
+.grooming-housecall-price>span{font-size:.5rem;letter-spacing:.15em}
+.grooming-housecall-price strong{font-size:clamp(2.8rem,5vw,4.3rem);letter-spacing:-.07em;margin:8px 0 20px}
+.grooming-housecall-price a,.grooming-contact-inner>a{display:inline-flex;justify-content:center;padding:14px 17px;background:#171715;color:#fff;text-decoration:none;font-size:.53rem;letter-spacing:.12em}
+.grooming-calculator-section{padding:78px 0 88px;background:#e5e2da}
+.grooming-calculator-heading{margin-bottom:28px}
+.grooming-calculator-heading h2{font-size:clamp(3rem,6vw,5rem)}
+.grooming-calculator{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(275px,.6fr);background:#f4f2ed;border:1px solid #d1cdc4}
+.grooming-calc-options{padding:24px 27px}
+.grooming-calc-top{display:flex;justify-content:space-between;gap:10px;padding-bottom:15px;border-bottom:1px solid #d2cec5;font-size:.53rem;letter-spacing:.13em;font-weight:600}
+.grooming-calc-top span:last-child{color:#9b7849}
+.grooming-calc-category{margin:19px 0 7px;font-size:.5rem;letter-spacing:.15em;color:#8b806e;font-weight:700}
+.grooming-calc-option{display:grid;grid-template-columns:17px minmax(0,1fr) auto;gap:11px;align-items:center;padding:12px 9px;border-bottom:1px solid #e1ded7;cursor:pointer}
+.grooming-calc-option:hover,.grooming-calc-option.is-selected{background:#e9e5dc}
+.grooming-calc-option input{width:15px;height:15px;accent-color:#171715;margin:0}
+.grooming-calc-option-name{font-size:.69rem}
+.grooming-calc-option strong{font-size:.7rem}
+.grooming-calc-summary{padding:26px;background:#171715;color:#fff}
+.grooming-calc-label{font-size:.5rem;letter-spacing:.16em;color:#c6bdae}
+.grooming-calc-total{font-size:clamp(2.7rem,5vw,4rem);font-weight:600;letter-spacing:-.07em;margin:9px 0 14px}
+.grooming-calc-rule{height:1px;background:#45433d;margin-bottom:14px}
+.grooming-calc-stat{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:.61rem;color:#c6c2ba}
+.grooming-calc-stat strong{color:#fff;font-size:.66rem}
+.grooming-calc-selection{margin-top:18px;padding-top:14px;border-top:1px solid #45433d}
+.grooming-calc-selection>span{font-size:.48rem;letter-spacing:.14em;color:#c6bdae}
+.grooming-calc-selection ul{list-style:none;padding:0;margin:9px 0 0}
+.grooming-calc-selection li{font-size:.58rem;line-height:1.65;color:#e1ded7;padding:3px 0}
+.grooming-calc-clear{width:100%;margin-top:17px;padding:11px;background:transparent;border:1px solid #77736b;color:#fff;font:inherit;font-size:.5rem;letter-spacing:.13em;cursor:pointer}
+.grooming-calc-clear:hover{background:#33312c}
+.grooming-calc-book{display:block;margin-top:9px;padding:13px 10px;text-align:center;background:#c99b5b;color:#171715;text-decoration:none;font-size:.52rem;font-weight:700;letter-spacing:.1em}
+.grooming-calc-book.is-disabled{opacity:.4;pointer-events:none}
+.grooming-calc-note{font-size:.49rem;line-height:1.7;color:#aaa59b;margin-top:13px}
+.grooming-contact{padding:66px 0;background:#d8d3c9}
+.grooming-contact-inner{display:flex;justify-content:space-between;align-items:flex-end;gap:25px}
+.grooming-contact h2{font-size:clamp(3rem,6vw,5rem)}
+.grooming-contact-inner>div>p:last-child{font-size:.7rem;color:#5d5951;margin-top:13px}
+@media(max-width:760px){
+ .grooming-hero{min-height:520px}.grooming-hero-content{padding-top:70px;padding-bottom:85px}.grooming-hero h1{font-size:clamp(4.1rem,17vw,6.3rem)}
+ .grooming-intro{padding:52px 0 30px}.grooming-intro-grid,.grooming-calculator-heading{grid-template-columns:1fr;gap:16px}
+ .grooming-intro h2,.grooming-calculator-heading h2{font-size:3.55rem}
+ .grooming-category-head{grid-template-columns:30px 1fr;gap:8px}.grooming-category-head p{grid-column:2}
+ .grooming-card-grid{grid-template-columns:1fr}.grooming-card{min-height:155px;padding:16px}
+ .grooming-housecall-inner{grid-template-columns:1fr;gap:23px}.grooming-housecall-price{border-left:0;border-top:1px solid #b9b2a6;padding:20px 0 0}
+ .grooming-calculator-section{padding:55px 0}.grooming-calculator{grid-template-columns:1fr}.grooming-calc-options{padding:19px 14px}.grooming-calc-summary{padding:22px 19px}
+ .grooming-contact-inner{align-items:flex-start;flex-direction:column}.grooming-contact-inner>a{width:100%}
+}
+@media(max-width:390px){.grooming-hero{min-height:500px}.grooming-hero h1{font-size:3.95rem}.grooming-calc-top{font-size:.46rem}.grooming-calc-option{gap:8px;padding:11px 4px}.grooming-calc-option-name{font-size:.63rem}}
