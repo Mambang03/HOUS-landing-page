@@ -1449,3 +1449,38 @@ body[data-page="home"] #servis{display:none!important}
 @media(max-width:480px){
   .hous-map-marker-label{left:20px;padding:3px 5px;font-size:7px;letter-spacing:.04em}
 }
+
+
+/* ===== HOUS HERO PREVIEW — MORPHING SIGNATURE ===== */
+.hero-video-hero .motion-signature{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  min-height:18px;
+  margin-top:13px;
+  color:#55514b;
+  font-size:.46rem;
+  font-weight:600;
+  letter-spacing:.18em;
+}
+.hero-video-hero .motion-signature strong{
+  display:inline-block;
+  min-width:125px;
+  color:#171715;
+  letter-spacing:.12em;
+  transition:opacity .28s ease,transform .28s ease;
+}
+.hero-video-hero .motion-signature strong.word-out{opacity:0;transform:translateY(7px)}
+.hero-video-hero .motion-signature strong.word-in{animation:housHeroWordIn .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes housHeroWordIn{
+  from{opacity:0;transform:translateY(-7px);letter-spacing:.22em}
+  to{opacity:1;transform:translateY(0);letter-spacing:.12em}
+}
+@media(max-width:700px){
+  .hero-video-hero .motion-signature{margin-top:10px;font-size:.42rem;gap:7px}
+  .hero-video-hero .motion-signature strong{min-width:112px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-video-hero .motion-signature strong{transition:none;animation:none!important}
+}
