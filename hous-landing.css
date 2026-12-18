@@ -1706,3 +1706,70 @@ body[data-page="home"] #servis{display:none!important}
  .gm-actions button{align-self:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.gm-selection.is-visible{animation:none}.gm-card{transition:none}}
+
+
+
+/* ===== HOUS GROOMING MENU — UI/UX POLISH ===== */
+.gm-menu{padding:clamp(42px,6vw,76px) 0 clamp(52px,7vw,82px)}
+.gm-container{max-width:1120px}
+.gm-heading{position:relative;padding-bottom:21px}
+.gm-heading:before{content:"HOUS MEN SALON  /  SERVICE DIRECTORY";display:block;margin-bottom:15px;color:#88867d;font-size:.48rem;font-weight:600;letter-spacing:.2em}
+.gm-heading h1{font-size:clamp(2.25rem,4.7vw,3.6rem);letter-spacing:-.078em}
+.gm-heading p{font-size:.68rem;line-height:1.75;max-width:570px}
+.gm-heading:after{margin-top:18px;background:#a6a49a}
+.gm-category{margin-top:29px}
+.gm-category-label{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:.52rem;letter-spacing:.2em;color:#77746b}
+.gm-category-label:after{content:"";height:1px;flex:1;background:#d0cec5}
+.gm-grid{column-gap:clamp(18px,3vw,34px);row-gap:0}
+.gm-card{position:relative;min-height:91px;padding:16px 8px 13px 3px;border-top:1px solid #c9c7bd;border-bottom:1px solid #c9c7bd;transition:background .22s ease,border-color .22s ease,transform .22s ease,padding .22s ease}
+.gm-card-copy strong{font-size:.76rem;letter-spacing:-.015em}
+.gm-card-copy small{font-size:.59rem;line-height:1.55;margin-top:5px}
+.gm-card-copy em{font-size:.47rem;margin-top:7px;letter-spacing:.13em}
+.gm-card>b{font-size:.72rem;padding-top:1px}
+.gm-card-action{font-size:.46rem;margin-top:9px;letter-spacing:.13em;color:#77746b}
+.gm-card:hover{background:rgba(255,255,255,.42);border-color:#aaa79c;transform:translateY(-1px)}
+.gm-card.is-selected{background:#f6f5ef;border-color:#817d72;padding-left:12px;padding-right:12px}
+.gm-card.is-selected:after{content:"✓";position:absolute;right:9px;bottom:10px;width:18px;height:18px;display:grid;place-items:center;background:#171715;color:#f4f1e9;font-size:.65rem}
+.gm-card.is-selected>b{padding-right:24px}
+.gm-card:focus-visible,.gm-actions button:focus-visible,.gm-book:focus-visible{outline:2px solid #9b7849;outline-offset:3px}
+.gm-selection{max-width:100%;margin-top:38px;padding:clamp(20px,3vw,30px);box-shadow:0 12px 34px rgba(30,28,23,.045)}
+.gm-selection-top{margin-bottom:21px}
+.gm-selection-top p{font-size:.5rem;letter-spacing:.18em}
+.gm-selection-top h2{font-size:clamp(1.55rem,2.7vw,2rem)}
+.gm-selection-top>span{font-size:.52rem;padding:7px 11px}
+.gm-selected-list li{padding:12px 0;font-size:.64rem}
+.gm-totals{gap:12px;margin-top:17px}
+.gm-totals>div{padding:15px 16px;background:#eeece5}
+.gm-totals span{font-size:.48rem;letter-spacing:.15em}
+.gm-totals strong{font-size:1.2rem;margin-top:6px}
+.gm-note{font-size:.56rem;line-height:1.7;margin-top:13px}
+.gm-actions{gap:19px;margin-top:19px}
+.gm-book{min-height:46px;padding:0 22px;font-size:.53rem;letter-spacing:.12em;transition:background .2s,transform .2s}
+.gm-book:hover{transform:translateY(-2px)}
+.gm-actions button{font-size:.5rem;letter-spacing:.12em}
+@media(max-width:650px){
+ .gm-menu{padding:35px 0 48px}
+ .gm-heading:before{font-size:.43rem;margin-bottom:12px}
+ .gm-heading h1{font-size:clamp(1.9rem,8vw,2.65rem);line-height:1.08}
+ .gm-heading p{font-size:.6rem;max-width:100%}
+ .gm-category{margin-top:25px}
+ .gm-card{min-height:83px;padding:14px 4px 12px 2px}
+ .gm-card-copy strong{font-size:.72rem}
+ .gm-card-copy small{font-size:.56rem}
+ .gm-card>b{font-size:.68rem}
+ .gm-selection{margin-top:27px;padding:19px 15px}
+ .gm-selection-top{margin-bottom:17px}
+ .gm-totals{gap:8px}
+ .gm-totals>div{padding:13px 11px}
+ .gm-totals strong{font-size:1.08rem}
+ .gm-note{font-size:.52rem}
+ .gm-book{min-height:48px}
+}
+@media(hover:none){
+ .gm-card:hover{background:transparent;transform:none}
+ .gm-card.is-selected{background:#f6f5ef}
+}
+@media(prefers-reduced-motion:reduce){
+ .gm-card,.gm-book{transition:none}
+ .gm-card:hover,.gm-book:hover{transform:none}
+}
