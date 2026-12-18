@@ -28,7 +28,7 @@
     <section class="gm-selection" id="gmSelection" aria-live="polite" aria-label="Your selected services" aria-hidden="true">
       <div class="gm-selection-top">
         <div><p>YOUR HOUS SELECTION</p><h2>A little more you.</h2></div>
-        <span id="gmCount">0 SERVICES</span>
+        <div class="gm-selection-tools"><span id="gmCount">0 SERVICES</span><button id="gmDetailsToggle" type="button" aria-expanded="false">VIEW DETAILS +</button></div>
       </div>
       <ul id="gmSelectedList" class="gm-selected-list"></ul>
       <div class="gm-totals">
@@ -108,6 +108,8 @@ if(selected.length){var params=new URLSearchParams();params.set('services',selec
 else book.href='hous_barbershop_online_booking.html';
 }
 document.getElementById('gmClear').addEventListener('click',function(){selected=[];render()});
+var detailsToggle=document.getElementById('gmDetailsToggle'),panel=document.getElementById('gmSelection');
+detailsToggle.addEventListener('click',function(){var expanded=panel.classList.toggle('is-expanded');detailsToggle.setAttribute('aria-expanded',String(expanded));detailsToggle.textContent=expanded?'HIDE DETAILS −':'VIEW DETAILS +'});
 render();
 })();
 </script>
