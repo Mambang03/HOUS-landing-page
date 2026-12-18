@@ -17,22 +17,29 @@
 <nav class="nav-links" id="siteNavigation" aria-label="Main navigation">
 <a href="index.html#studio">The Studio</a><a href="membership.html">Membership</a><a href="hous-account.html">My Account</a><a href="services.html">Services</a><a class="nav-current" aria-current="page" href="grooming-menu.html">Grooming Menu</a><a class="nav-book" href="hous_barbershop_online_booking.html">Booking ↗</a>
 </nav></div></header>
-<main class="grooming-page">
-<section class="grooming-hero"><div class="grooming-hero-photo"></div><div class="grooming-hero-overlay"></div>
-<div class="container grooming-hero-content"><p class="grooming-eyebrow">THE HOUS SERVICE DIRECTORY</p><h1>THE GROOMING<br><span>MENU.</span></h1><p>From precision cuts to texture, colour and care. Find the service that fits your style.</p><a href="#grooming-services" class="grooming-scroll-link">EXPLORE THE MENU <span>↓</span></a></div>
-<div class="grooming-hero-caption">HOUS MEN SALON &amp; COLLECTIVE STUDIO · KUANG, SELANGOR</div></section>
-<section class="grooming-intro" id="grooming-services"><div class="container grooming-intro-grid"><div><p class="kicker">01 / THE SERVICES</p><h2>YOUR STYLE.<br>YOUR STANDARD.</h2></div><p>Every service is considered around your hair, your look and your time. Browse the menu for details, estimated duration and pricing.</p></div></section>
-<section class="grooming-catalogue"><div class="container" id="groomingCatalogue"></div></section>
-<section class="grooming-housecall"><div class="container grooming-housecall-inner"><div><p class="kicker">THE HOUS SIGNATURE SERVICE</p><h2>HOUS<br>TO YOU.</h2><p>Private grooming, brought to your home. Enjoy a dedicated two-hour appointment in your own space.</p><div class="grooming-housecall-tags"><span>120 MINUTES</span><span>HOME · HOTEL · OFFICE</span></div></div><div class="grooming-housecall-price"><span>SIGNATURE HOUSE CALL</span><strong>RM 150</strong><a href="hous_barbershop_online_booking.html?services=10">BOOK HOUSE CALL ↗</a></div></div></section>
-<section class="grooming-calculator-section" id="grooming-calculator"><div class="container">
-<div class="grooming-calculator-heading"><div><p class="kicker">02 / PLAN YOUR APPOINTMENT</p><h2>BUILD YOUR<br><span>GROOMING TOTAL.</span></h2></div><p>Select one or more services to estimate your total price and appointment time before booking.</p></div>
-<div class="grooming-calculator"><div class="grooming-calc-options"><div class="grooming-calc-top"><span>SELECT YOUR SERVICES</span><span id="groomingServiceCount">0 / 10 SELECTED</span></div><div id="groomingCalcList"></div></div>
-<aside class="grooming-calc-summary" aria-live="polite"><p class="grooming-calc-label">YOUR ESTIMATE</p><div class="grooming-calc-total" id="groomingCalcTotal">RM 0</div><div class="grooming-calc-rule"></div>
-<div class="grooming-calc-stat"><span>Selected services</span><strong id="groomingCalcCount">0</strong></div><div class="grooming-calc-stat"><span>Estimated duration</span><strong id="groomingCalcDuration">—</strong></div>
-<div class="grooming-calc-selection"><span>YOUR SELECTION</span><ul id="groomingCalcSelected"><li>No services selected yet.</li></ul></div>
-<button class="grooming-calc-clear" id="groomingCalcClear" type="button">CLEAR SELECTION</button><a class="grooming-calc-book is-disabled" id="groomingCalcBook" href="hous_barbershop_online_booking.html" aria-disabled="true">CONTINUE TO BOOKING ↗</a>
-<p class="grooming-calc-note">Estimate only. Final service suitability, duration and pricing may be confirmed during consultation.</p></aside></div></div></section>
-<section class="grooming-contact"><div class="container grooming-contact-inner"><div><p class="kicker">NEED A LITTLE GUIDANCE?</p><h2>LET'S FIND<br>YOUR LOOK.</h2><p>Not sure which service is right for you? Talk to the HOUS team.</p></div><a href="https://wa.me/60162081567?text=Hi%20HOUS%2C%20I%27d%20like%20help%20choosing%20a%20grooming%20service." target="_blank" rel="noopener">ASK HOUS ON WHATSAPP ↗</a></div></section>
+<main class="grooming-page gm-page">
+<section class="gm-menu" id="grooming-services">
+  <div class="container gm-container">
+    <header class="gm-heading">
+      <h1>THE GROOMING MENU</h1>
+      <p>Considered services, transparent pricing. Explore our grooming services and choose<br class="gm-desktop"> your preferred treatment when you book.</p>
+    </header>
+    <div id="groomingCatalogue" class="gm-catalogue" aria-label="Grooming services"></div>
+    <section class="gm-selection" id="gmSelection" aria-live="polite" aria-label="Your selected services" aria-hidden="true">
+      <div class="gm-selection-top">
+        <div><p>YOUR HOUS SELECTION</p><h2>A little more you.</h2></div>
+        <span id="gmCount">0 SERVICES</span>
+      </div>
+      <ul id="gmSelectedList" class="gm-selected-list"></ul>
+      <div class="gm-totals">
+        <div><span>ESTIMATED TOTAL</span><strong id="gmTotal">RM 0</strong></div>
+        <div><span>ESTIMATED TIME</span><strong id="gmDuration">—</strong></div>
+      </div>
+      <p class="gm-note">Estimated price and duration are based on the services selected. Final timing may vary depending on hair length, condition and consultation.</p>
+      <div class="gm-actions"><a id="gmBook" href="hous_barbershop_online_booking.html" class="gm-book">CONTINUE TO BOOKING ↗</a><button id="gmClear" type="button">CLEAR SELECTION</button></div>
+    </section>
+  </div>
+</section>
 </main>
 <section class="closing-band"><div class="container closing-inner"><div><p class="kicker">IT’S YOUR TIME AT YOUR HOUS.</p><h2>GOOD GROOMING.<br>ON YOUR TERMS.</h2></div><a class="btn btn-light" href="hous_barbershop_online_booking.html">Book Your Session ↗</a></div></section>
 <footer><div class="container"><div class="foot-top">
@@ -43,34 +50,65 @@
 <script>
 (function(){
 var logo=document.getElementById('imgLogo'),foot=document.getElementById('imgFoot'),year=document.getElementById('year');
-if(logo)logo.src='https://arleta.site/interactivelink/6512/HOUS-Men-Salon-Logo.png';if(foot)foot.src='https://arleta.site/interactivelink/6512/footer-logo.png';if(year)year.textContent=new Date().getFullYear();
-var toggle=document.getElementById('menuToggle'),nav=document.getElementById('siteNavigation');if(toggle&&nav){toggle.addEventListener('click',function(){var open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open)});nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open')})})}
+if(logo)logo.src='https://arleta.site/interactivelink/6512/HOUS-Men-Salon-Logo.png';
+if(foot)foot.src='https://arleta.site/interactivelink/6512/footer-logo.png';
+if(year)year.textContent=new Date().getFullYear();
+var toggle=document.getElementById('menuToggle'),nav=document.getElementById('siteNavigation');
+if(toggle&&nav){toggle.addEventListener('click',function(){var open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open)});nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open')})})}
 })();
 (function(){
 var services=[
-{cat:'CUT & GROOM',name:"Mens Haircut (Free hairwash)",price:40,minutes:60,desc:"Men's haircut with complimentary hair wash."},
-{cat:'CUT & GROOM',name:"Kids Haircut (Free hairwash)",price:20,minutes:60,desc:"Haircut for children and students."},
-{cat:'CUT & GROOM',name:"Hairwash",price:15,minutes:60,desc:"Standalone hair wash."},
-{cat:'CUT & GROOM',name:"Shaping Beard / Iron Styling",price:15,minutes:30,desc:"Beard shaping or iron styling for a neat finish."},
-{cat:'COLOUR',name:"Full Color",price:70,minutes:60,desc:"Full hair colour in black or brown."},
-{cat:'COLOUR',name:"Highlights / Lowlights",price:170,minutes:60,desc:"Highlights or lowlights. Includes bleaching."},
-{cat:'PERM & TREATMENTS',name:"Design Perm",price:150,minutes:60,desc:"Perm styled to your preferred design, including curly and textured finishes."},
-{cat:'PERM & TREATMENTS',name:"Keratin Treatment",price:160,minutes:60,desc:"Keratin treatment for smoother hair."},
-{cat:'PERM & TREATMENTS',name:"Smooth & Shape",price:200,minutes:60,desc:"Hair-smoothing and shaping treatment."},
-{cat:'PERM & TREATMENTS',name:"Deep Conditioning / Hair Mask",price:60,minutes:30,desc:"Deep conditioning and hair mask treatment."},
-{cat:'HOUSE CALL',name:"House Call",price:150,minutes:120,desc:"Private grooming session at your home for two hours."}
+{category:'SERVICES',name:'Mens Haircut',detail:'A tailored haircut.',price:40,minutes:60},
+{category:'SERVICES',name:'Kids Haircut',detail:'Haircut for children / students.',price:25,minutes:60},
+{category:'SERVICES',name:'Hairwash',detail:'Hair wash only.',price:15,minutes:60},
+{category:'SERVICES',name:'Shaping Beard / Iron Styling',detail:'Beard shaping or iron styling for a neat finish.',price:15,minutes:30},
+{category:'COLOURING',name:'Full Color',detail:'Full hair colour — black / brown.',price:70,minutes:60},
+{category:'COLOURING',name:'Highlights / Lowlights',detail:'Includes bleaching.',price:170,minutes:60},
+{category:'TREATMENTS / CHEMICAL',name:'Design Perm',detail:'Perm styled to your preferred design.',price:150,minutes:60},
+{category:'TREATMENTS / CHEMICAL',name:'Keratin Treatment',detail:'Keratin treatment for smoother hair.',price:160,minutes:60},
+{category:'TREATMENTS / CHEMICAL',name:'Smooth & Shape',detail:'Hair-smoothing and shaping treatment.',price:200,minutes:60},
+{category:'TREATMENTS / CHEMICAL',name:'Deep Conditioning / Hair Mask',detail:'Deep conditioning and hair mask treatment.',price:60,minutes:30},
+{category:'HOUSE CALL',name:'House Call',detail:'Private grooming at your home, hotel or office.',price:150,minutes:120}
 ];
-var groups=[{title:'CUT & GROOM',sub:'Everyday essentials, finished with intention.',ids:[0,1,2,3]},{title:'COLOUR',sub:'Refresh your tone and add dimension.',ids:[4,5]},{title:'PERM & TREATMENTS',sub:'Shape, texture and a style that lasts.',ids:[6,7,8,9]}];
-var catalogue=document.getElementById('groomingCatalogue');
-groups.forEach(function(group,n){var section=document.createElement('section');section.className='grooming-category';var head=document.createElement('div');head.className='grooming-category-head';head.innerHTML='<span>0'+(n+1)+'</span><h2>'+group.title+'</h2><p>'+group.sub+'</p>';section.appendChild(head);var grid=document.createElement('div');grid.className='grooming-card-grid';group.ids.forEach(function(i){var s=services[i],card=document.createElement('article');card.className='grooming-card';card.innerHTML='<span class="grooming-card-index">'+String(i+1).padStart(2,'0')+' / HOUS SERVICE</span><div><h3></h3><p></p></div><div class="grooming-card-meta"><span>'+s.minutes+' MIN</span><strong>RM '+s.price+'</strong></div>';card.querySelector('h3').textContent=s.name;card.querySelector('p').textContent=s.desc;if(i===6)card.classList.add('grooming-card-perm');grid.appendChild(card)});section.appendChild(grid);catalogue.appendChild(section)});
-var selected=[],list=document.getElementById('groomingCalcList'),count=document.getElementById('groomingServiceCount'),total=document.getElementById('groomingCalcTotal'),countValue=document.getElementById('groomingCalcCount'),duration=document.getElementById('groomingCalcDuration'),selectedList=document.getElementById('groomingCalcSelected'),book=document.getElementById('groomingCalcBook');
-var categories=[{label:'CUT & GROOM',ids:[0,1,2,3]},{label:'COLOUR',ids:[4,5]},{label:'PERM & TREATMENTS',ids:[6,7,8,9]},{label:'HOUSE CALL',ids:[10]}];
+var categories=['SERVICES','COLOURING','TREATMENTS / CHEMICAL','HOUSE CALL'];
+var catalogue=document.getElementById('groomingCatalogue'),selected=[];
 function durationText(m){var h=Math.floor(m/60),r=m%60;return h?(h+' hr'+(r?' '+r+' min':'')):r+' min'}
-function render(){list.innerHTML='';categories.forEach(function(c){var h=document.createElement('div');h.className='grooming-calc-category';h.textContent=c.label;list.appendChild(h);c.ids.forEach(function(i){var s=services[i],label=document.createElement('label');label.className='grooming-calc-option'+(selected.indexOf(i)>-1?' is-selected':'');var input=document.createElement('input');input.type='checkbox';input.checked=selected.indexOf(i)>-1;input.addEventListener('change',function(){var p=selected.indexOf(i);if(input.checked&&p<0){if(selected.length>=10){input.checked=false;return}selected.push(i)}else if(!input.checked&&p>-1)selected.splice(p,1);render()});var name=document.createElement('span');name.className='grooming-calc-option-name';name.textContent=s.name;var price=document.createElement('strong');price.textContent='RM '+s.price;label.append(input,name,price);list.appendChild(label)})});
-var sum=selected.reduce(function(v,i){return v+services[i].price},0),mins=selected.reduce(function(v,i){return v+services[i].minutes},0);count.textContent=selected.length+' / 10 SELECTED';total.textContent='RM '+sum;countValue.textContent=selected.length;duration.textContent=selected.length?durationText(mins):'—';selectedList.innerHTML='';
-if(!selected.length){var empty=document.createElement('li');empty.textContent='No services selected yet.';selectedList.appendChild(empty)}selected.forEach(function(i){var li=document.createElement('li');li.textContent=services[i].name+' — RM '+services[i].price;selectedList.appendChild(li)});
-if(selected.length){var params=new URLSearchParams();params.set('services',selected.slice().sort(function(a,b){return a-b}).join(','));book.href='hous_barbershop_online_booking.html?'+params.toString();book.classList.remove('is-disabled');book.removeAttribute('aria-disabled')}else{book.href='hous_barbershop_online_booking.html';book.classList.add('is-disabled');book.setAttribute('aria-disabled','true')}}
-document.getElementById('groomingCalcClear').addEventListener('click',function(){selected=[];render()});book.addEventListener('click',function(e){if(!selected.length)e.preventDefault()});render();
+function render(){
+catalogue.innerHTML='';
+categories.forEach(function(category){
+var items=services.map(function(s,i){return {service:s,index:i}}).filter(function(x){return x.service.category===category});
+if(!items.length)return;
+var group=document.createElement('section');group.className='gm-category';
+var label=document.createElement('p');label.className='gm-category-label';label.textContent=category;group.appendChild(label);
+var grid=document.createElement('div');grid.className='gm-grid';
+items.forEach(function(item){
+var s=item.service,card=document.createElement('button');card.type='button';card.className='gm-card'+(selected.indexOf(item.index)>-1?' is-selected':'');card.setAttribute('aria-pressed',String(selected.indexOf(item.index)>-1));
+var copy=document.createElement('span');copy.className='gm-card-copy';
+var name=document.createElement('strong');name.textContent=s.name;
+var desc=document.createElement('small');desc.textContent=s.detail;
+var time=document.createElement('em');time.textContent=durationText(s.minutes).toUpperCase();
+var price=document.createElement('b');price.textContent='RM '+s.price;
+var action=document.createElement('span');action.className='gm-card-action';action.textContent=selected.indexOf(item.index)>-1?'SELECTED ✓':'SELECT THIS SERVICE +';
+copy.append(name,desc,time,action);card.append(copy,price);
+card.addEventListener('click',function(){var pos=selected.indexOf(item.index);if(pos>-1)selected.splice(pos,1);else selected.push(item.index);render()});
+grid.appendChild(card);
+});
+group.appendChild(grid);catalogue.appendChild(group);
+});
+var panel=document.getElementById('gmSelection'),list=document.getElementById('gmSelectedList');
+var sum=selected.reduce(function(v,i){return v+services[i].price},0),mins=selected.reduce(function(v,i){return v+services[i].minutes},0);
+document.getElementById('gmCount').textContent=selected.length+' SERVICES';
+document.getElementById('gmTotal').textContent='RM '+sum;
+document.getElementById('gmDuration').textContent=selected.length?durationText(mins):'—';
+list.innerHTML='';
+selected.forEach(function(i){var li=document.createElement('li'),name=document.createElement('span'),price=document.createElement('strong');name.textContent=services[i].name;price.textContent='RM '+services[i].price;li.append(name,price);list.appendChild(li)});
+panel.classList.toggle('is-visible',selected.length>0);panel.setAttribute('aria-hidden',String(!selected.length));
+var book=document.getElementById('gmBook');
+if(selected.length){var params=new URLSearchParams();params.set('services',selected.slice().sort(function(a,b){return a-b}).join(','));book.href='hous_barbershop_online_booking.html?'+params.toString()}
+else book.href='hous_barbershop_online_booking.html';
+}
+document.getElementById('gmClear').addEventListener('click',function(){selected=[];render()});
+render();
 })();
 </script>
 </body></html>
