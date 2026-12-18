@@ -1649,3 +1649,60 @@ body[data-page="home"] #servis{display:none!important}
 @media (prefers-reduced-motion: reduce) {
   #servis .service-selection.is-visible { animation: none; }
 }
+
+
+/* ===== GROOMING MENU — EDITORIAL SERVICE SELECTOR ===== */
+.gm-page{background:#e9e8e0;color:#171715}
+.gm-menu{padding:54px 0 66px;background:#e9e8e0}
+.gm-container{max-width:1180px}
+.gm-heading{padding-bottom:18px;border-bottom:1px solid #aaa99f}
+.gm-heading h1{font-family:'Poppins',sans-serif;font-size:clamp(2rem,4vw,3.05rem);font-weight:400;letter-spacing:-.075em;line-height:1.05;margin:0;color:#171715}
+.gm-heading:after{content:"";display:block;width:100%;height:1px;background:#77766f;margin-top:13px}
+.gm-heading p{font-size:.62rem;line-height:1.55;color:#65645d;margin-top:10px;max-width:560px}
+.gm-category{margin-top:21px}
+.gm-category-label{font-size:.49rem;letter-spacing:.18em;color:#77766e;font-weight:600;margin:0 0 8px}
+.gm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.gm-card{appearance:none;width:100%;min-height:67px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;text-align:left;padding:12px 2px 10px;border:0;border-top:1px solid #c7c6bd;border-bottom:1px solid #c7c6bd;border-radius:0;background:transparent;color:#171715;font:inherit;cursor:pointer;transition:background .18s,border-color .18s,padding .18s}
+.gm-card:hover,.gm-card.is-selected{background:#f2f1eb;border-color:#77766e;padding-left:9px;padding-right:9px}
+.gm-card-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.gm-card-copy strong{font-size:.68rem;font-weight:600;line-height:1.35}
+.gm-card-copy small{font-size:.52rem;color:#77766e;line-height:1.45;margin-top:4px}
+.gm-card-copy em{font-size:.43rem;font-style:normal;color:#96948b;letter-spacing:.1em;margin-top:5px}
+.gm-card> b{font-size:.64rem;font-weight:600;white-space:nowrap}
+.gm-card-action{font-size:.43rem;letter-spacing:.11em;font-weight:700;margin-top:7px;color:#171715}
+.gm-card.is-selected .gm-card-action{color:#8a693e}
+.gm-selection{display:none;margin:31px 0 0;padding:22px 25px 20px;border:1px solid #bdbbb2;background:#f5f4ee}
+.gm-selection.is-visible{display:block;animation:housMenuReveal .25s ease both}
+.gm-selection-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:17px}
+.gm-selection-top p{font-size:.46rem;letter-spacing:.15em;color:#77766e;font-weight:600}
+.gm-selection-top h2{font-size:1.55rem;letter-spacing:-.06em;font-weight:400;margin-top:4px}
+.gm-selection-top>span{font-size:.48rem;letter-spacing:.1em;border:1px solid #bdbbb2;padding:6px 9px;white-space:nowrap}
+.gm-selected-list{list-style:none;padding:0;margin:0;border-top:1px solid #c7c6bd}
+.gm-selected-list li{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid #d8d6ce;font-size:.58rem}
+.gm-selected-list strong{white-space:nowrap}
+.gm-totals{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.gm-totals>div{padding:12px;background:#ebe9e2}
+.gm-totals span{display:block;font-size:.43rem;letter-spacing:.13em;color:#77766e}
+.gm-totals strong{display:block;font-size:1rem;font-weight:500;margin-top:4px}
+.gm-note{font-size:.49rem;line-height:1.6;color:#77766e;margin-top:10px}
+.gm-actions{display:flex;align-items:center;gap:14px;margin-top:15px}
+.gm-book{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:0 17px;background:#171715;color:#fff;text-decoration:none;font-size:.48rem;font-weight:700;letter-spacing:.1em}
+.gm-book:hover{background:#373630}
+.gm-actions button{border:0;background:transparent;color:#55534d;text-decoration:underline;text-underline-offset:3px;font:600 .45rem 'Poppins',sans-serif;letter-spacing:.1em;cursor:pointer;padding:9px 0}
+@media(max-width:650px){
+ .gm-menu{padding:38px 0 48px}
+ .gm-heading h1{font-size:clamp(1.8rem,8vw,2.5rem)}
+ .gm-heading p{font-size:.58rem}
+ .gm-desktop{display:none}
+ .gm-grid{grid-template-columns:1fr;column-gap:0}
+ .gm-card{min-height:65px}
+ .gm-selection{padding:18px 15px;margin-top:24px}
+ .gm-selection-top h2{font-size:1.35rem}
+ .gm-totals{gap:7px}
+ .gm-totals>div{padding:11px 10px}
+ .gm-totals strong{font-size:.95rem}
+ .gm-actions{align-items:stretch;flex-direction:column;gap:5px}
+ .gm-book{width:100%}
+ .gm-actions button{align-self:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.gm-selection.is-visible{animation:none}.gm-card{transition:none}}
