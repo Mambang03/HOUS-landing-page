@@ -1986,3 +1986,13 @@ body[data-page="home"] #servis{display:none!important}
  #studio .experience-image figcaption{font-size:.38rem;letter-spacing:.1em}
 }
 @media(prefers-reduced-motion:reduce){#studio .experience-image img{transition:none}}
+
+
+/* Normalize all four Studio gallery tiles to identical dimensions */
+#studio .experience-image:nth-of-type(1),
+#studio .experience-image:nth-of-type(2),
+#studio .experience-image:nth-of-type(3),
+#studio .experience-image:nth-of-type(4){
+ grid-column:auto;
+ grid-row:auto;
+}
