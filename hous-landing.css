@@ -1996,3 +1996,16 @@ body[data-page="home"] #servis{display:none!important}
  grid-column:auto;
  grid-row:auto;
 }
+
+
+/* OPENING HOURS — centered typography and schedule */
+#waktu-operasi .section-head{text-align:center}
+#waktu-operasi .section-head h2:after{margin-left:auto;margin-right:auto}
+#waktu-operasi .section-head p{margin-left:auto;margin-right:auto}
+#waktu-operasi .hours-day{text-align:center}
+#waktu-operasi .hours-grid{justify-items:stretch}
+#waktu-operasi .hours-item{text-align:center}
+@media(max-width:600px){
+ #waktu-operasi .hours-item{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px}
+ #waktu-operasi .hours-period,#waktu-operasi .hours-time{text-align:center}
+}
