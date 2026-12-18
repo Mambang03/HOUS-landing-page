@@ -1836,3 +1836,70 @@ body[data-page="home"] #servis{display:none!important}
 .choice-page *{
   font-family:'Poppins',sans-serif !important;
 }
+
+
+/* ===== TYPOGRAPHY + SCALE MATCH — GROOMING MENU ===== */
+.membership-page,.membership-page *,
+.choice-page,.choice-page *{font-family:'Poppins',sans-serif!important}
+.membership-page{padding:clamp(42px,6vw,76px) 0 clamp(52px,7vw,82px)}
+.membership-page .membership-heading{margin-bottom:29px}
+.membership-page .membership-heading .kicker,
+.choice-page .choice-intro .kicker{font-size:.52rem;letter-spacing:.2em;margin-bottom:13px}
+.membership-page .membership-heading h1,
+.choice-page .choice-intro h1{font-size:clamp(2.25rem,4.7vw,3.6rem);font-weight:400;letter-spacing:-.078em;line-height:1.05}
+.membership-page .membership-heading>p:not(.kicker),
+.choice-page .choice-intro>p:not(.kicker){font-size:.68rem;line-height:1.75;color:#65645d;max-width:570px;margin-top:10px}
+.membership-page .subscription-plans{gap:clamp(14px,2vw,22px)}
+.membership-page .subscription-plan{padding:clamp(19px,2.5vw,28px);min-height:0}
+.membership-page .subscription-plan-top{font-size:.49rem;letter-spacing:.16em}
+.membership-page .subscription-plan h2{font-size:1.12rem;font-weight:600;letter-spacing:-.04em;margin:22px 0 7px}
+.membership-page .subscription-price{font-size:1.45rem;letter-spacing:-.055em;font-weight:500}
+.membership-page .subscription-price span{font-size:.58rem}
+.membership-page .subscription-description{font-size:.59rem;line-height:1.65;margin:9px 0 12px}
+.membership-page .subscription-plan ul{font-size:.56rem;line-height:1.8;margin-bottom:16px}
+.membership-page .subscription-status{font-size:.46rem;letter-spacing:.12em;line-height:1.6}
+.membership-page .subscription-payment-note{padding:15px 17px}
+.membership-page .subscription-payment-note p{font-size:.58rem;line-height:1.7}
+.membership-page .subscription-footnote{font-size:.52rem;line-height:1.7}
+.membership-page .membership-page-cta .btn{font-size:.53rem;min-height:44px;padding:12px 19px;border-radius:0}
+.choice-page{padding:clamp(42px,6vw,76px) 0 clamp(52px,7vw,82px)}
+.choice-intro{margin-bottom:25px}
+.choice-list{gap:12px}
+.choice-card{grid-template-columns:minmax(180px,1.05fr) minmax(0,1fr) minmax(105px,.42fr);min-height:158px}
+.choice-copy{padding:18px 20px}
+.choice-copy h2{font-size:.88rem;font-weight:600;letter-spacing:-.025em;line-height:1.3}
+.choice-copy>p{font-size:.59rem;line-height:1.6;margin:5px 0 9px}
+.choice-tags{gap:5px;margin-bottom:8px}
+.choice-tags span{font-size:.43rem;letter-spacing:.12em;padding:3px 6px}
+.choice-copy ul{font-size:.54rem;line-height:1.7}
+.choice-price{padding:14px 13px}
+.choice-price small{font-size:.49rem}
+.choice-price strong{font-size:1.05rem;font-weight:500;letter-spacing:-.04em}
+.choice-arrow{width:32px;height:32px;font-size:1rem}
+.choice-consult{margin-top:18px;padding:20px 22px;gap:16px}
+.choice-consult h2{font-size:.82rem;font-weight:600;letter-spacing:.08em}
+.choice-consult p{font-size:.55rem;line-height:1.65}
+.choice-consult a{font-size:.47rem;padding:11px 13px;letter-spacing:.12em}
+@media(max-width:700px){
+ .membership-page{padding:35px 0 48px}
+ .membership-page .membership-heading h1,.choice-page .choice-intro h1{font-size:clamp(1.9rem,8vw,2.65rem);line-height:1.08}
+ .membership-page .subscription-plans{grid-template-columns:1fr}
+ .membership-page .subscription-plan{padding:19px 17px}
+ .membership-page .subscription-plan h2{font-size:1.02rem;margin-top:17px}
+ .membership-page .subscription-price{font-size:1.35rem}
+ .membership-page .subscription-payment-note{align-items:flex-start;padding:13px}
+ .choice-page{padding:35px 0 48px}
+ .choice-card{grid-template-columns:104px minmax(0,1fr);min-height:0}
+ .choice-image{min-height:142px}
+ .choice-copy{padding:12px}
+ .choice-copy h2{font-size:.78rem}
+ .choice-copy>p{font-size:.55rem}
+ .choice-copy ul{font-size:.51rem}
+ .choice-price{grid-column:1/-1;grid-template-columns:auto 1fr auto;align-items:center;padding:9px 12px}
+ .choice-price strong{font-size:.95rem}
+ .choice-arrow{width:29px;height:29px}
+ .choice-consult{grid-template-columns:1fr;gap:8px;padding:17px}
+ .choice-consult h2{font-size:.78rem}
+ .choice-consult p{font-size:.53rem}
+ .choice-consult a{justify-content:space-between}
+}
