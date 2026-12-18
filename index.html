@@ -82,29 +82,25 @@ fbq('track', 'PageView');
 
 <main id="main-content">
   <section class="hero hero-video-hero" id="atas" aria-label="HOUS private men's grooming">
-    <div class="hero-video-media" aria-hidden="true">
-      <video class="hero-background-video" id="heroBackgroundVideo" muted loop playsinline preload="metadata" poster="asset/hero%20background.png" disablepictureinpicture>
-        <source src="asset/video%20BG.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="hero-video-overlay" aria-hidden="true"></div>
-    <div class="container hero-layout">
-      <div class="hero-copy">
-        <p class="kicker">PRIVATE MEN’S GROOMING · DAMANSARA &amp; KUALA LUMPUR</p>
-        <h1>YOUR TIME.<br>YOUR PLACE.<br><span>YOUR HOUS.</span></h1>
-        <p class="hero-sub">Private men’s grooming, delivered to your door.</p>
-        <div class="hero-cta">
-          <a class="btn" href="hous_barbershop_online_booking.html">BOOK HOUS NOW <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-outline" href="membership.html">EXPLORE MEMBERSHIP</a>
-        </div>
-        <div class="hero-service-list" aria-label="Available grooming services">
-          <span>HAIRCUT</span><span>PERM</span><span>KERATIN</span><span>COLOUR</span><span>TREATMENT</span><span>STYLING</span>
-        </div>
-        <div class="hero-location"><span>AT YOUR HOME</span><i>/</i><span>HOTEL</span><i>/</i><span>OFFICE</span><b aria-hidden="true">→</b></div>
-        <p class="hero-footnote">MORE THAN A HAIRCUT.</p>
+  <div class="hero-video-media" aria-hidden="true"></div>
+  <div class="hero-video-overlay" aria-hidden="true"></div>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <p class="kicker">PRIVATE MEN’S GROOMING · DAMANSARA &amp; KUALA LUMPUR</p>
+      <h1>YOUR TIME.<br>YOUR PLACE.<br><span>YOUR HOUS.</span></h1>
+      <p class="hero-sub">Private men’s grooming, delivered to your door.</p>
+      <div class="hero-cta">
+        <a class="btn" href="hous_barbershop_online_booking.html">BOOK HOUS NOW <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-outline" href="membership.html">EXPLORE MEMBERSHIP</a>
       </div>
+      <div class="hero-service-list" aria-label="Available grooming services">
+        <span>HAIRCUT</span><span>PERM</span><span>KERATIN</span><span>COLOUR</span><span>TREATMENT</span><span>STYLING</span>
+      </div>
+      <div class="hero-location"><span>AT YOUR HOME</span><i>/</i><span>HOTEL</span><i>/</i><span>OFFICE</span><b aria-hidden="true">→</b></div>
+      <div class="motion-signature"><span>MORE THAN A HAIRCUT.</span><strong class="morph-word">A STATEMENT.</strong></div>
     </div>
-  </section>
+  </div>
+</section>
   <section class="promise-strip" aria-label="The HOUS promise">
     <div class="container promise-grid">
       <div><b>◷</b><span><strong>PRIVATE</strong><small>Your space, your appointment.</small></span></div>
@@ -1001,39 +997,6 @@ fbq('track', 'PageView');
 })();
 </script>
 
-<!-- ===== RESPONSIVE HERO VIDEO ===== -->
-<script>
-(function () {
-  var video = document.getElementById('heroBackgroundVideo');
-  if (!video) return;
-
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  var saveData = !!(connection && connection.saveData);
-
-  video.muted = true;
-  video.playsInline = true;
-
-  if (reduceMotion || saveData) {
-    video.preload = 'none';
-    video.classList.add('is-static');
-    return;
-  }
-
-  var playAttempt = video.play();
-  if (playAttempt && typeof playAttempt.catch === 'function') {
-    playAttempt.catch(function () {
-      video.classList.add('is-static');
-    });
-  }
-
-  video.addEventListener('error', function () {
-    video.classList.add('is-static');
-  });
-})();
-</script>
-
 <!-- ===== MASCOT ANIMATION: FULL PAGE SCROLL ===== -->
 <script>
 (function () {
@@ -1237,5 +1200,26 @@ map.on('error',function(e){if(e&&e.error)console.warn('HOUS coverage map:',e.err
 }).catch(function(e){console.warn('HOUS coverage map could not load:',e);fallback()});
 })();
 </script>
+
+<script>
+(function(){
+  var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var morph=document.querySelector('.hero-video-hero .morph-word');
+  if(!morph || reduced) return;
+  var words=['A STATEMENT.','A STANDARD.','YOUR CONFIDENCE.','YOUR HOUS.'];
+  var index=0;
+  window.setInterval(function(){
+    morph.classList.add('word-out');
+    window.setTimeout(function(){
+      index=(index+1)%words.length;
+      morph.textContent=words[index];
+      morph.classList.remove('word-out');
+      morph.classList.add('word-in');
+      window.setTimeout(function(){morph.classList.remove('word-in');},460);
+    },280);
+  },2400);
+})();
+</script>
+
 </body>
 </html>
