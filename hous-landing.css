@@ -1825,3 +1825,14 @@ body[data-page="home"] #servis{display:none!important}
  .gm-selection.is-expanded .gm-book{width:auto;flex:1}
 }
 @media(prefers-reduced-motion:reduce){.gm-selection{animation:none}}
+
+
+
+/* ===== CONSISTENT TYPOGRAPHY — MEMBERSHIP & SERVICES ===== */
+/* Match the Poppins typography used throughout the Grooming Menu. */
+.membership-page,
+.membership-page *,
+.choice-page,
+.choice-page *{
+  font-family:'Poppins',sans-serif !important;
+}
