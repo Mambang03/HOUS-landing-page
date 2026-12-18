@@ -1484,3 +1484,168 @@ body[data-page="home"] #servis{display:none!important}
 @media(prefers-reduced-motion:reduce){
   .hero-video-hero .motion-signature strong{transition:none;animation:none!important}
 }
+
+
+/* ===== HOUS GROOMING MENU — INLINE SERVICE BUILDER ===== */
+#servis .service-selection {
+  display: none;
+  position: static;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  width: 100%;
+  max-width: 860px;
+  margin: 34px 0 8px;
+  padding: clamp(22px, 4vw, 34px);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  background: #f7f5ef;
+  color: #111;
+  border: 1px solid #bdb9b0;
+  border-radius: 0;
+  box-shadow: 0 12px 30px rgba(0,0,0,.045);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#servis .service-selection.is-visible {
+  display: block;
+  animation: housMenuReveal .28s ease both;
+}
+@keyframes housMenuReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#servis .selection-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+#servis .selection-eyebrow {
+  font-size: .58rem;
+  letter-spacing: .18em;
+  font-weight: 700;
+  color: #68645d;
+}
+#servis .selection-heading {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: 1.1;
+  margin-top: 7px;
+}
+#servis .selection-count {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  display: inline-block;
+  padding: 7px 10px;
+  border: 1px solid #aaa69e;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+  font-size: .62rem;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+#servis .selection-list {
+  list-style: none;
+  border-top: 1px solid #c7c4bd;
+  padding: 0;
+  margin: 0;
+}
+#servis .selection-item {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #d8d5ce;
+}
+#servis .selection-item-name { font-size: .78rem; font-weight: 600; }
+#servis .selection-item-meta {
+  font-size: .62rem;
+  color: #69665f;
+  margin-top: 4px;
+  letter-spacing: .04em;
+}
+#servis .selection-item-price { font-size: .83rem; font-weight: 600; white-space: nowrap; }
+#servis .selection-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+#servis .selection-total { background: #ebe8e1; padding: 15px 17px; }
+#servis .selection-total span {
+  display: block;
+  font-size: .57rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #69665f;
+}
+#servis .selection-total strong {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -.04em;
+  margin-top: 4px;
+}
+#servis .selection-note {
+  font-size: .62rem;
+  color: #69665f;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+#servis .selection-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+#servis .selection-book {
+  position: static;
+  min-width: min(100%, 260px);
+  min-height: 48px;
+  width: auto;
+  padding: 0 22px;
+  border-radius: 0;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  box-shadow: none;
+}
+#servis .selection-book:hover { background: #333; transform: translateY(-1px); }
+#servis .selection-clear {
+  border: 0;
+  background: transparent;
+  color: #555;
+  font: 600 .6rem Poppins, sans-serif;
+  letter-spacing: .1em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  padding: 10px 0;
+}
+#servis .selection-clear:hover { color: #111; }
+@media (max-width: 600px) {
+  #servis .service-selection { margin-top: 24px; padding: 20px 16px; }
+  #servis .selection-top { gap: 10px; }
+  #servis .selection-count { font-size: .55rem; padding: 6px 8px; }
+  #servis .selection-item { padding: 12px 0; }
+  #servis .selection-totals { gap: 8px; }
+  #servis .selection-total { padding: 13px 12px; }
+  #servis .selection-total strong { font-size: 1.18rem; }
+  #servis .selection-actions { gap: 10px; }
+  #servis .selection-book { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #servis .service-selection.is-visible { animation: none; }
+}
