@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "hous-men-salon\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://www.housmensalon.com/:path*",
+      "permanent": true
+    }
+  ]
+}
