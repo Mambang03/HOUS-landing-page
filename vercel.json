@@ -11,6 +11,26 @@
       ],
       "destination": "https://www.housmensalon.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/hous_barbershop_online_booking.html",
+      "destination": "/booking.html",
+      "permanent": true
+    },
+    {
+      "source": "/hous-account.html",
+      "destination": "/account.html",
+      "permanent": true
+    },
+    {
+      "source": "/loyalty%20card.html",
+      "destination": "/loyalty-card.html",
+      "permanent": true
+    },
+    {
+      "source": "/hous-landing.css",
+      "destination": "/css/landing.css",
+      "permanent": true
     }
   ]
 }

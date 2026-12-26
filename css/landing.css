@@ -967,7 +967,7 @@ body[data-page="home"] #servis{display:none!important}
   inset:0;
   overflow:hidden;
   pointer-events:none;
-  background:#e5e2db url("asset/hero%20background.png") center right / cover no-repeat;
+  background:#e5e2db url("../assets/images/hero-background.png") center right / cover no-repeat;
 }
 .hero-background-video{
   position:absolute;
@@ -1208,7 +1208,7 @@ body[data-page="home"] #servis{display:none!important}
 /* ===== HOUS GROOMING MENU PAGE ===== */
 .grooming-page{background:#f2f0eb;color:#171715}
 .grooming-hero{position:relative;min-height:570px;display:flex;align-items:center;overflow:hidden;background:#191918;color:#fff;isolation:isolate}
-.grooming-hero-photo{position:absolute;z-index:-2;inset:0;background:url("asset/hero-8.jpeg") center 42%/cover no-repeat;filter:grayscale(100%)}
+.grooming-hero-photo{position:absolute;z-index:-2;inset:0;background:url("../assets/images/hero-9.jpeg") center 42%/cover no-repeat;filter:grayscale(100%)}
 .grooming-hero-overlay{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.88),rgba(10,10,10,.53) 52%,rgba(10,10,10,.08)),linear-gradient(0deg,rgba(0,0,0,.35),transparent 45%)}
 .grooming-hero-content{padding-top:88px;padding-bottom:92px}
 .grooming-eyebrow,.grooming-hero-caption{font-size:.56rem;letter-spacing:.2em;font-weight:600}
