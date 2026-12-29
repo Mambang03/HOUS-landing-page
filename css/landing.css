@@ -2096,3 +2096,49 @@ body[data-page="home"] #servis{display:none!important}
 @media (prefers-reduced-motion:reduce){
   .site-header .nav-links,.site-header .menu-toggle span{transition:none!important}
 }
+
+
+/* ===== TACTILE PRESS-DOWN CTA INTERACTION =====
+   Applied to the main Booking, Book HOUS Now and Explore Membership actions.
+*/
+.site-header .nav-group a.nav-book,
+.site-header .nav-links a.nav-book,
+.hero-video-hero .hero-cta a.btn{
+  position:relative;top:0;
+  transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease,color .14s ease;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.site-header .nav-group a.nav-book,
+.site-header .nav-links a.nav-book,
+.hero-video-hero .hero-cta a.btn:not(.btn-outline){
+  box-shadow:0 4px 0 #77736c,0 6px 13px rgba(0,0,0,.12);
+}
+.site-header .nav-group a.nav-book:hover,
+.site-header .nav-links a.nav-book:hover,
+.hero-video-hero .hero-cta a.btn:hover{
+  transform:translateY(-1px);
+}
+.site-header .nav-group a.nav-book:active,
+.site-header .nav-links a.nav-book:active,
+.hero-video-hero .hero-cta a.btn:active{
+  transform:translateY(3px) scale(.985);
+  box-shadow:0 1px 0 rgba(0,0,0,.35),0 2px 5px rgba(0,0,0,.12);
+  transition-duration:.07s;
+}
+.hero-video-hero .hero-cta a.btn-outline{
+  box-shadow:0 4px 0 rgba(17,17,17,.22),0 6px 13px rgba(0,0,0,.06);
+}
+.hero-video-hero .hero-cta a.btn-outline:active{
+  box-shadow:0 1px 0 rgba(17,17,17,.28),0 2px 5px rgba(0,0,0,.05);
+}
+.site-header .nav-group a.nav-book:focus-visible,
+.site-header .nav-links a.nav-book:focus-visible,
+.hero-video-hero .hero-cta a.btn:focus-visible{
+  outline:2px solid #77736c;outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header .nav-group a.nav-book,
+  .site-header .nav-links a.nav-book,
+  .hero-video-hero .hero-cta a.btn{transition:none}
+}
