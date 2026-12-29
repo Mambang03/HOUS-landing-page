@@ -2142,3 +2142,32 @@ body[data-page="home"] #servis{display:none!important}
   .site-header .nav-links a.nav-book,
   .hero-video-hero .hero-cta a.btn{transition:none}
 }
+
+/* ===== HOUS HOMEPAGE NAVBAR OVERLAY ===== */
+/* Keep the existing floating pill design, but remove the header's layout space
+   so the hero artwork starts behind the navigation. Homepage only. */
+body[data-page="home"] .site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  z-index: 100;
+}
+
+body[data-page="home"] .site-header > .container.nav {
+  margin: 12px auto 0;
+}
+
+@media (max-width: 768px) {
+  body[data-page="home"] .site-header {
+    top: 0;
+  }
+
+  body[data-page="home"] .site-header > .container.nav {
+    margin: 8px auto 0;
+  }
+}
