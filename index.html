@@ -64,18 +64,30 @@ fbq('track', 'PageView');
 
 <header class="site-header">
   <div class="container nav">
-    <a class="brand" href="index.html#atas"><img class="brand-logo" id="imgLogo" alt="HOUS Men Salon & Collective Studio"></a>
+    <nav class="nav-group nav-left" aria-label="Explore HOUS">
+      <a href="#studio">The Studio</a>
+      <a href="grooming-menu.html">Grooming Menu</a>
+      <a href="services.html">Packages</a>
+    </nav>
+    <a class="brand" href="index.html#atas" aria-label="HOUS home">
+      <img class="brand-logo" id="imgLogo" alt="HOUS Men Salon &amp; Collective Studio">
+    </a>
+    <nav class="nav-group nav-right" aria-label="Your HOUS account">
+      <a href="membership.html">Membership</a>
+      <a href="account.html">My Account</a>
+      <a class="nav-book" href="booking.html">Booking ↗</a>
+    </nav>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="siteNavigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <nav class="nav-links" id="siteNavigation" aria-label="Main navigation">
-<a href="#studio">The Studio</a>
-<a href="membership.html">Membership</a>
-<a href="account.html">My Account</a>
-<a href="services.html">Packages</a>
-<a href="grooming-menu.html">Grooming Menu</a>
-<a class="nav-book" href="booking.html">Booking ↗</a>
-</nav>
+    <nav class="nav-links" id="siteNavigation" aria-label="Mobile main navigation">
+      <a href="#studio">The Studio</a>
+      <a href="grooming-menu.html">Grooming Menu</a>
+      <a href="services.html">Packages</a>
+      <a href="membership.html">Membership</a>
+      <a href="account.html">My Account</a>
+      <a class="nav-book" href="booking.html">Booking ↗</a>
+    </nav>
   </div>
 </header>
 
